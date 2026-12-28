@@ -44,138 +44,14 @@
   </script>
 
   <style>
-    /* Fallback CSS เต็มรูปแบบ กัน Tailwind CDN ถูกบล็อกใน Acode Preview */
-    .hidden { display: none !important; }
-    .fixed { position: fixed; }
-    .sticky { position: sticky; }
-    .relative { position: relative; }
-    .absolute { position: absolute; }
-    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-    .top-0 { top: 0; }
-    .bottom-6 { bottom: 1.5rem; }
-    .left-1\/2 { left: 50%; }
-    .-translate-x-1\/2 { transform: translateX(-50%); }
-    .z-10 { z-index: 10; }
-    .z-40 { z-index: 40; }
-    .z-50 { z-index: 50; }
-
-    .min-h-screen { min-height: 100vh; }
-    .flex { display: flex; }
-    .flex-1 { flex: 1 1 0%; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .grid { display: grid; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-center { justify-content: center; }
-    .justify-between { justify-content: space-between; }
-    .justify-end { justify-content: flex-end; }
-    .text-center { text-align: center; }
-    .text-left { text-align: left; }
-
-    .w-full { width: 100%; }
-    .max-w-xs { max-width: 20rem; }
-    .max-w-sm { max-width: 24rem; }
-    .max-w-md { max-width: 28rem; }
-    .max-w-lg { max-width: 32rem; }
-    .max-w-xl { max-width: 36rem; }
-    .max-w-2xl { max-width: 42rem; }
-    .max-w-4xl { max-width: 56rem; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-
-    .p-3 { padding: 0.75rem; }
-    .p-4 { padding: 1rem; }
-    .p-5 { padding: 1.25rem; }
-    .p-6 { padding: 1.5rem; }
-    .p-7 { padding: 1.75rem; }
-    .p-8 { padding: 2rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-    .mb-1 { margin-bottom: 0.25rem; }
-    .mb-2 { margin-bottom: 0.5rem; }
-    .mb-4 { margin-bottom: 1rem; }
-    .mb-5 { margin-bottom: 1.25rem; }
-    .mb-6 { margin-bottom: 1.5rem; }
-    .mt-1 { margin-top: 0.25rem; }
-    .mt-4 { margin-top: 1rem; }
-    .mt-6 { margin-top: 1.5rem; }
-
-    .gap-2 { gap: 0.5rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-4 { gap: 1rem; }
-    .gap-7 { gap: 1.75rem; }
-    .space-y-4 > * + * { margin-top: 1rem; }
-    .space-y-5 > * + * { margin-top: 1.25rem; }
-    .space-y-20 > * + * { margin-top: 5rem; }
-
+    /* คงไว้เฉพาะ fallback ที่จำเป็นเมื่อ CDN ช้า โดยไม่ทับเลย์เอาต์หลัก */
+    .hidden { display: none; }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-
-    .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
-    .rounded-3xl { border-radius: 1.5rem; }
-    .rounded-full { border-radius: 9999px; }
-    .rounded-t-full { border-top-left-radius: 9999px; border-top-right-radius: 9999px; }
-    .overflow-hidden { overflow: hidden; }
-    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55); }
-
-    .bg-wine-950 { background-color: #24050A; }
-    .bg-wine-950\/80 { background-color: rgba(36, 5, 10, 0.8); }
-    .bg-wine-950\/90 { background-color: rgba(36, 5, 10, 0.9); }
-    .bg-wine-900 { background-color: #3D0A12; }
-    .bg-wine-900\/70 { background-color: rgba(61, 10, 18, 0.7); }
-    .bg-wine-900\/75 { background-color: rgba(61, 10, 18, 0.75); }
-    .bg-wine-900\/80 { background-color: rgba(61, 10, 18, 0.8); }
-    .bg-wine-800 { background-color: #58101C; }
-    .bg-cream-50 { background-color: #FCF9F4; }
-    .bg-cream-100 { background-color: #F6EFE6; }
-    .bg-champagne-400 { background-color: #E5C687; }
-    .bg-white { background-color: #FFFFFF; }
-    .bg-neutral-950 { background-color: #0A0A0A; }
-    .bg-neutral-100 { background-color: #F5F5F5; }
-
-    .text-wine-950 { color: #24050A; }
-    .text-wine-900 { color: #3D0A12; }
-    .text-wine-800 { color: #58101C; }
-    .text-wine-700 { color: #751827; }
-    .text-neutral-800 { color: #262626; }
-    .text-cream-50 { color: #FCF9F4; }
-    .text-cream-100 { color: #F6EFE6; }
-    .text-cream-200 { color: #EAE0D2; }
-    .text-champagne-300 { color: #F0D9A8; }
-    .text-champagne-400 { color: #E5C687; }
-
-    .w-full { width: 100%; }
-    .h-full { height: 100%; }
-    .w-36 { width: 9rem; }
-    .h-36 { height: 9rem; }
-    .w-44 { width: 11rem; }
-    .h-44 { height: 11rem; }
-    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
-    .object-cover { object-fit: cover; }
 
     @media (min-width: 640px) {
-      .sm\:flex-row { flex-direction: row; }
       .sm\:grid { display: grid; }
       .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .sm\:w-32 { width: 8rem; }
-      .sm\:w-40 { width: 10rem; }
-      .sm\:h-40 { height: 10rem; }
-      .sm\:w-52 { width: 13rem; }
-      .sm\:h-52 { height: 13rem; }
-      .sm\:p-8 { padding: 2rem; }
-      .sm\:p-10 { padding: 2.5rem; }
-      .sm\:inline { display: inline; }
     }
 
     * {
@@ -281,6 +157,10 @@
     .doors-open {
       opacity: 0;
       transition: opacity 0.6s ease 0.85s;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
     .vinyl-spinning {
       animation: spinVinyl 7s linear infinite;
@@ -656,7 +536,7 @@
           </div>
         </div>
 
-        <h3 id="mp3-track-title" class="font-medium text-cream-50 text-base">เพลงโปรดของเรา (song1.mp3)</h3>
+        <h3 id="mp3-track-title" class="font-medium text-cream-50 text-base">ทุกปี - LingRom</h3>
         <p id="mp3-track-artist" class="text-xs text-champagne-300/75 mt-1 mb-4">Our Anniversary Soundtrack</p>
 
         <div class="w-full mb-5">
@@ -816,13 +696,13 @@
       </div>
 
       <div id="letter-opened" class="hidden max-w-xl mx-auto vintage-letter-paper text-wine-950 rounded-2xl p-7 sm:p-10 border-2 border-champagne-400 relative">
-        <div class="flex justify-between items-start gap-4 border-b border-wine-800/20 pb-5 mb-6">
-          <div class="flex-1 pt-1">
+        <div class="border-b border-wine-800/20 pb-5 mb-6 flex items-start justify-between gap-4">
+          <div class="pt-1">
             <span class="text-[10px] tracking-[0.25em] uppercase text-wine-700 font-semibold">POSTCARD FROM MY HEART</span>
             <h3 class="font-serifEn text-2xl sm:text-3xl font-bold text-wine-900 mt-1">Happy Anniversary</h3>
           </div>
-          <div class="shrink-0 w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-champagne-500 shadow-md bg-cream-100 rotate-2">
-            <img id="anniv-letter-corner-img" src="" alt="Anniversary Memory" class="w-full h-full object-cover" />
+          <div class="w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden border-2 border-champagne-400 bg-wine-950 shadow-md shrink-0">
+            <video id="letter-corner-video" src="A3.mp4" autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover"></video>
           </div>
         </div>
 
@@ -845,20 +725,22 @@
     </section>
   </div>
 
-  <!-- Modal ยังไม่จบน้า -->
-  <div id="not-over-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeNotOverModal()">
-    <div class="w-full max-w-xs sm:max-w-sm bg-cream-100 text-wine-950 border-2 border-champagne-400 rounded-3xl p-6 sm:p-7 text-center shadow-2xl" onclick="event.stopPropagation()">
-      <div class="w-16 h-16 mx-auto rounded-full bg-wine-900 text-3xl flex items-center justify-center mb-4 shadow-md">🎂</div>
-      <p class="font-serifEn text-xs tracking-[0.25em] text-wine-700 uppercase">SURPRISE CONTINUE</p>
-      <h3 class="text-2xl font-semibold text-wine-900 mt-1 mb-2">ยังไม่จบน้า ✨</h3>
-      <p class="text-xs sm:text-sm text-wine-800/85 leading-relaxed mb-6">
+  <!-- Modal ยังไม่จบน้า (การ์ดคำเซอร์ไพรส์ แบบไม่มีคลิป) -->
+  <div id="not-over-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-5" onclick="closeNotOverModal()">
+    <div class="w-full max-w-[340px] sm:max-w-sm bg-cream-100 text-wine-950 border-2 border-champagne-400 rounded-3xl px-6 py-7 sm:px-7 sm:py-8 text-center shadow-2xl" onclick="event.stopPropagation()">
+      <div class="w-14 h-14 mx-auto rounded-full bg-wine-900 text-champagne-300 text-2xl flex items-center justify-center mb-4 shadow-md border border-champagne-400/50">
+        ✨
+      </div>
+      <p class="font-serifEn text-[11px] tracking-[0.22em] text-wine-700 uppercase">SURPRISE CONTINUE</p>
+      <h3 class="text-xl sm:text-2xl font-semibold text-wine-900 mt-1.5 mb-2.5 leading-snug">ยังไม่จบน้า</h3>
+      <p class="text-[13px] sm:text-sm text-wine-800/90 leading-relaxed mb-6 break-words">
         เซอร์ไพรส์วันครบรอบจบลงแล้ว แต่ยังมีเซอร์ไพรส์วันเกิดรออยู่อีกนะ ไปดูกันเลย!
       </p>
       <div class="flex flex-col gap-2.5">
-        <button onclick="playClickSfx(); goToBirthdaySurprisePageFromModal();" class="w-full py-3 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm font-medium transition active:scale-95 shadow-md">
+        <button onclick="playClickSfx(); goToBirthdaySurprisePageFromModal();" class="w-full py-3 px-4 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-[13px] sm:text-sm font-medium transition active:scale-95 shadow-md whitespace-nowrap">
           ไปหน้าเซอร์ไพรส์วันเกิด 🎂 →
         </button>
-        <button onclick="playClickSfx(); closeNotOverModal();" class="w-full py-2 rounded-full border border-wine-800/30 text-wine-800 hover:bg-wine-800/10 text-xs transition">
+        <button onclick="playClickSfx(); closeNotOverModal();" class="w-full py-2.5 px-4 rounded-full border border-wine-800/30 text-wine-800 hover:bg-wine-800/10 text-xs sm:text-[13px] transition whitespace-nowrap">
           อยู่ต่ออีกนิด
         </button>
       </div>
@@ -956,7 +838,7 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-5 flex flex-col items-center text-center bg-wine-950/65 border border-champagne-400/25 rounded-2xl p-5 relative">
               <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-champagne-400 shadow-lg rotate-[-8deg] absolute -top-4 -left-3 bg-cream-100 z-10">
-                <img id="bday-cal-deco-1" src="" alt="Decorative Memory 1" class="w-full h-full object-cover" />
+                <img id="bday-cal-deco-1" src="" alt="Decorative Memory 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/3D0A12/E5C687?text=B3'" />
               </div>
 
               <div class="relative w-36 h-36 sm:w-40 sm:h-40 mt-4 mb-4 flex items-center justify-center">
@@ -979,7 +861,7 @@
 
             <div class="md:col-span-7 bg-wine-950/75 border border-champagne-400/30 rounded-2xl p-5 sm:p-6 relative">
               <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-champagne-400 shadow-lg rotate-[7deg] absolute -top-4 -right-3 bg-cream-100 z-10">
-                <img id="bday-cal-deco-2" src="" alt="Decorative Memory 2" class="w-full h-full object-cover" />
+                <img id="bday-cal-deco-2" src="" alt="Decorative Memory 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/3D0A12/E5C687?text=B4'" />
               </div>
 
               <div class="flex items-center justify-between border-b border-champagne-400/20 pb-3 mb-4 pr-12">
@@ -1004,19 +886,24 @@
           </div>
 
           <div class="bday-letter-popout vintage-letter-paper text-wine-950 rounded-2xl p-6 sm:p-10 border-2 border-champagne-400 relative">
-            <div class="flex items-start justify-between gap-4 border-b border-wine-800/20 pb-5 mb-6">
-              <div class="flex-1 pt-1">
+            <div class="border-b border-wine-800/20 pb-5 mb-6">
+              <div class="pt-1">
                 <span class="text-[10px] tracking-[0.25em] uppercase text-wine-700 font-semibold">HAPPY BIRTHDAY SURPRISE</span>
                 <h2 id="birthday-page-heading" class="font-serifEn text-2xl sm:text-3xl font-bold text-wine-900 mt-1">Happy Birthday! 🎉</h2>
                 <p class="text-xs text-wine-700/80 mt-1">Wish Made on Your Special Day</p>
               </div>
-
-              <div class="shrink-0 w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-champagne-500 shadow-md bg-cream-100 rotate-2">
-                <img id="birthday-letter-corner-img" src="" alt="Birthday Memory" class="w-full h-full object-cover" />
-              </div>
             </div>
 
             <div id="birthday-page-body" class="space-y-3.5 text-sm sm:text-base leading-relaxed text-wine-900/90"></div>
+
+            <div class="mt-6 rounded-2xl overflow-hidden border-2 border-champagne-400/80 bg-wine-950/90 shadow-md">
+              <div class="aspect-[4/3] w-full">
+                <img id="birthday-feature-photo" src="B1.jpg" alt="Birthday Special Photo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/3D0A12/E5C687?text=Birthday+Photo'" />
+              </div>
+              <p id="birthday-feature-caption" class="px-4 py-2.5 text-center text-xs text-champagne-200 bg-wine-950">
+                ภาพความทรงจำพิเศษในวันเกิดปีนี้ ♥
+              </p>
+            </div>
 
             <div class="mt-7 pt-4 border-t border-wine-800/20 flex items-center justify-between gap-3">
               <span id="birthday-page-gift" class="text-xs sm:text-sm font-medium text-wine-800"></span>
@@ -1131,27 +1018,28 @@
     const CORRECT_PIN = "1104";
     const RELATIONSHIP_START_ISO = "2024-11-04T00:00:00+07:00";
     const BIRTHDAY_UNLOCK_ISO = "2026-12-28T00:00:00+07:00";
-    const ANNIVERSARY_LETTER_IMAGE = "A4.jpg";
+    const SURPRISE_CARD_VIDEO = "A3.mp4"; // ใช้แสดงในมุมขวาของซองจดหมายวันครบรอบ
 
     const ANNIV_SONG_CONFIG = {
       title: "ชีวิตคืออะไร - THE TOYS",
       artist: "Our Anniversary Soundtrack",
-      src: "song1.mp3"
+      src: encodeURI("ชีวิตคืออะไร - THE TOYS.mp3")
     };
 
     const BDAY_SONG_CONFIG = {
       title: "ทุกปี - LingRom",
       artist: "Birthday Special Track",
-      src: "song2.mp3"
+      src: encodeURI("ทุกปี - LingRom.mp3")
     };
 
     const BIRTHDAY_SURPRISE = {
       heading: "Happy Birthday! 🎉",
       giftNote: "ของขวัญชิ้นพิเศษรอเธออยู่นะ 🎁",
-      cornerImage: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+      featureImage: "B3.jpg", // รูปหลัก 1 รูปในหน้าวันเกิด
+      featureCaption: "ภาพความทรงจำพิเศษในวันเกิดปีนี้ ♥",
       calendarDecoImages: [
-        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80",
-        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80"
+        "B1.jpg", // รูปตกแต่งมุมปฏิทินวันเกิด (ซ้าย)
+        "B2.jpg"  // รูปตกแต่งมุมปฏิทินวันเกิด (ขวา)
       ],
       paragraphs: [
         "สุขสันต์วันเกิดนะคนเก่งของเค้า ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมากๆ มีแต่รอยยิ้มและเรื่องราวดีๆ เข้ามาทุกวัน",
@@ -1162,9 +1050,9 @@
     const MEMORIES = [
       {
         no: "EXHIBIT 01",
-        date: "04 NOV",
-        title: "วันแรกที่เราได้เจอกัน",
-        image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+        date: "01 MAY 2026",
+        title: "วันแรกที่ที่รักได้ไปที่เที่ยวกับพ่อแม่เค้า",
+        image: "A1.jpg",
         secretNote: "จำได้ไหมวันนั้นเค้าตื่นเต้นมากเลยนะ",
         fullDesc: "ทุกอย่างเริ่มต้นจากวันนั้น ขอบคุณที่ทำให้โลกของเค้าสดใสขึ้นตั้งแต่วันแรกที่เจอกัน"
       },
@@ -1172,7 +1060,7 @@
         no: "EXHIBIT 02",
         date: "14 FEB",
         title: "ดอกไม้ช่อแรกของเรา",
-        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
+        image: "A4.jpg",
         secretNote: "เธอยิ้มน่ารักมากเลยตอนรับดอกไม้",
         fullDesc: "ความทรงจำดีๆ ที่ยังชัดเจนเหมือนเพิ่งเกิดขึ้นเมื่อวานเลย"
       },
@@ -1180,7 +1068,7 @@
         no: "EXHIBIT 03",
         date: "20 MAY",
         title: "คืนที่คุยกันจนลืมเวลา",
-        image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+        image: "A6.jpg",
         secretNote: "ไม่อยากวางสายเลยสักคืน",
         fullDesc: "ทุกบทสนทนากับเธอคือช่วงเวลาที่เค้าชอบที่สุดในแต่ละวัน"
       },
@@ -1188,7 +1076,7 @@
         no: "EXHIBIT 04",
         date: "18 AUG",
         title: "มื้อโปรดกับคนโปรด",
-        image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+        image: "A7.jpg",
         secretNote: "ร้านนี้อร่อยเพราะกินกับเธอนะ",
         fullDesc: "ต่อให้เป็นร้านธรรมดา แค่มีเธอนั่งตรงข้ามก็กลายเป็นมื้อพิเศษได้ทุกครั้ง"
       }
@@ -1202,18 +1090,22 @@
     ];
 
     /* =====================================================================
-       1. เสียงฉีกกระดาษอย่างเดียว (ตามที่ต้องการ)
+       1. เสียงเอฟเฟกต์ Web Audio (คลิก, เปิดจดหมาย, สุ่มกาชา, ฉีกตั๋ว)
        ===================================================================== */
     let sfxEnabled = true;
     let sfxCtx = null;
 
     function getSfxCtx() {
-      if (!sfxCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) sfxCtx = new AudioCtx();
-      }
-      if (sfxCtx && sfxCtx.state === "suspended") {
-        sfxCtx.resume().catch(() => {});
+      try {
+        if (!sfxCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) sfxCtx = new AudioCtx();
+        }
+        if (sfxCtx && sfxCtx.state === "suspended") {
+          sfxCtx.resume().catch(() => {});
+        }
+      } catch {
+        return null;
       }
       return sfxCtx;
     }
@@ -1222,12 +1114,50 @@
       sfxEnabled = !sfxEnabled;
       const icon = document.getElementById("sfx-icon");
       if (icon) icon.textContent = sfxEnabled ? "🔊" : "🔇";
+      if (sfxEnabled) playClickSfx();
     }
 
-    function playClickSfx() {}
-    function playEnvelopeSfx() {}
-    function playGachaTickSfx() {}
-    function playGachaWinSfx() {}
+    function playTone(freq, duration = 0.08, type = "sine", peak = 0.12, delay = 0, endFreq = null) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {}
+    }
+
+    function playClickSfx() {
+      playTone(720, 0.055, "triangle", 0.09, 0, 980);
+    }
+
+    function playEnvelopeSfx() {
+      playTone(523.25, 0.14, "sine", 0.11, 0, 659.25);
+      playTone(659.25, 0.18, "sine", 0.11, 0.09, 783.99);
+      playTone(1046.5, 0.28, "triangle", 0.07, 0.18);
+    }
+
+    function playGachaTickSfx() {
+      playTone(580, 0.04, "square", 0.045, 0, 740);
+    }
+
+    function playGachaWinSfx() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.22, "triangle", 0.12, i * 0.08));
+    }
 
     function playTearSfx() {
       if (!sfxEnabled) return;
@@ -1302,6 +1232,7 @@
       const btn = document.getElementById("scan-ticket-btn");
 
       if (ticketTorn) {
+        playClickSfx();
         openPinModal();
         return;
       }
@@ -1354,17 +1285,20 @@
 
     function pressPin(digit) {
       if (currentPin.length >= 4) return;
+      playClickSfx();
       currentPin += digit;
       updatePinDots();
       if (currentPin.length === 4) setTimeout(verifyPin, 220);
     }
 
     function backspacePin() {
+      playClickSfx();
       currentPin = currentPin.slice(0, -1);
       updatePinDots();
     }
 
     function clearPin() {
+      playClickSfx();
       currentPin = "";
       updatePinDots();
     }
@@ -1378,9 +1312,11 @@
 
     function verifyPin() {
       if (currentPin === CORRECT_PIN) {
+        playGachaWinSfx();
         closePinModal();
         startDoorReveal();
       } else {
+        playTone(220, 0.16, "sawtooth", 0.08, 0, 150);
         const pinBox = document.getElementById("pin-box");
         const hint = document.getElementById("pin-hint");
         pinBox.classList.add("animate-shake");
@@ -1493,40 +1429,84 @@
     let hasUnlockedBirthday = false;
 
     function renderBirthdaySurpriseContent() {
-      const annivCornerImg = document.getElementById("anniv-letter-corner-img");
-      if (annivCornerImg && ANNIVERSARY_LETTER_IMAGE) {
-        annivCornerImg.src = ANNIVERSARY_LETTER_IMAGE;
+      const letterCornerVideo = document.getElementById("letter-corner-video");
+      if (letterCornerVideo && SURPRISE_CARD_VIDEO && letterCornerVideo.getAttribute("src") !== SURPRISE_CARD_VIDEO) {
+        letterCornerVideo.src = SURPRISE_CARD_VIDEO;
       }
 
-      document.getElementById("birthday-page-heading").textContent = BIRTHDAY_SURPRISE.heading;
-      document.getElementById("birthday-page-gift").textContent = BIRTHDAY_SURPRISE.giftNote;
-      if (BIRTHDAY_SURPRISE.cornerImage) document.getElementById("birthday-letter-corner-img").src = BIRTHDAY_SURPRISE.cornerImage;
-      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[0]) document.getElementById("bday-cal-deco-1").src = BIRTHDAY_SURPRISE.calendarDecoImages[0];
-      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[1]) document.getElementById("bday-cal-deco-2").src = BIRTHDAY_SURPRISE.calendarDecoImages[1];
-      document.getElementById("bday-song-title").textContent = BDAY_SONG_CONFIG.title || "เพลงพิเศษสำหรับวันเกิดเธอ";
-      document.getElementById("bday-song-artist").textContent = BDAY_SONG_CONFIG.artist || "Birthday Special Track";
+      const headingEl = document.getElementById("birthday-page-heading");
+      if (headingEl) headingEl.textContent = BIRTHDAY_SURPRISE.heading;
 
-      const bdayDate = new Date(BIRTHDAY_UNLOCK_ISO);
-      if (!Number.isNaN(bdayDate.getTime())) {
-        document.getElementById("wish-paper-date").textContent = bdayDate.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+      const giftEl = document.getElementById("birthday-page-gift");
+      if (giftEl) giftEl.textContent = BIRTHDAY_SURPRISE.giftNote;
+
+      if (BIRTHDAY_SURPRISE.cornerImage) {
+        const bdayCornerImg = document.getElementById("birthday-letter-corner-img");
+        if (bdayCornerImg) bdayCornerImg.src = BIRTHDAY_SURPRISE.cornerImage;
+      }
+      if (BIRTHDAY_SURPRISE.featureImage) {
+        const featureImg = document.getElementById("birthday-feature-photo");
+        if (featureImg) featureImg.src = BIRTHDAY_SURPRISE.featureImage;
+      }
+      const featureCaptionEl = document.getElementById("birthday-feature-caption");
+      if (featureCaptionEl && BIRTHDAY_SURPRISE.featureCaption) {
+        featureCaptionEl.textContent = BIRTHDAY_SURPRISE.featureCaption;
+      }
+      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[0]) {
+        const deco1 = document.getElementById("bday-cal-deco-1");
+        if (deco1) deco1.src = BIRTHDAY_SURPRISE.calendarDecoImages[0];
+      }
+      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[1]) {
+        const deco2 = document.getElementById("bday-cal-deco-2");
+        if (deco2) deco2.src = BIRTHDAY_SURPRISE.calendarDecoImages[1];
       }
 
-      document.getElementById("birthday-page-body").innerHTML = BIRTHDAY_SURPRISE.paragraphs.map((t) => `<p>${t}</p>`).join("");
+      const songTitleEl = document.getElementById("bday-song-title");
+      if (songTitleEl) songTitleEl.textContent = BDAY_SONG_CONFIG.title || "เพลงพิเศษสำหรับวันเกิดเธอ";
+
+      const songArtistEl = document.getElementById("bday-song-artist");
+      if (songArtistEl) songArtistEl.textContent = BDAY_SONG_CONFIG.artist || "Birthday Special Track";
+
+      const bdayDate = parseIsoDateSafe(BIRTHDAY_UNLOCK_ISO);
+      const wishDateEl = document.getElementById("wish-paper-date");
+      if (wishDateEl && bdayDate) {
+        wishDateEl.textContent = bdayDate.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      const bodyEl = document.getElementById("birthday-page-body");
+      if (bodyEl) bodyEl.innerHTML = BIRTHDAY_SURPRISE.paragraphs.map((t) => `<p>${t}</p>`).join("");
+
       renderCalendar(RELATIONSHIP_START_ISO, "anniv-cal-month-label", "anniv-cal-grid", "anniv-cal-caption", "วันครบรอบของเราที่วงไว้ในความทรงจำ");
       renderCalendar(BIRTHDAY_UNLOCK_ISO, "bday-cal-month-label", "bday-cal-grid", "bday-cal-caption", "วันเกิดของคนพิเศษที่สุดในปีนี้");
     }
 
-    function renderCalendar(isoDateStr, labelId, gridId, captionId, captionPrefix) {
-      const dateObj = new Date(isoDateStr);
-      const gridEl = document.getElementById(gridId);
-      if (!gridEl || Number.isNaN(dateObj.getTime())) return;
+    function parseIsoDateSafe(isoDateStr) {
+      if (!isoDateStr || typeof isoDateStr !== "string") return null;
+      const direct = new Date(isoDateStr);
+      if (!Number.isNaN(direct.getTime())) return direct;
+      const match = isoDateStr.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (!match) return null;
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 0, 0, 0);
+    }
 
+    function renderCalendar(isoDateStr, labelId, gridId, captionId, captionPrefix) {
+      const gridEl = document.getElementById(gridId);
+      if (!gridEl) return;
+
+      const dateObj = parseIsoDateSafe(isoDateStr) || new Date();
       const year = dateObj.getFullYear();
       const month = dateObj.getMonth();
       const highlightDay = dateObj.getDate();
 
-      document.getElementById(labelId).textContent = dateObj.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      document.getElementById(captionId).textContent = `${captionPrefix}: ${dateObj.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" })} ♥`;
+      const labelEl = document.getElementById(labelId);
+      if (labelEl) {
+        labelEl.textContent = dateObj.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      }
+
+      const captionEl = document.getElementById(captionId);
+      if (captionEl) {
+        captionEl.textContent = `${captionPrefix}: ${dateObj.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" })} ♥`;
+      }
 
       const firstDayOfWeek = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1581,6 +1561,7 @@
       link.download = "my-birthday-wish.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
+      playGachaWinSfx();
       showToast("บันทึกคำอธิษฐานเป็นรูปภาพเรียบร้อยแล้ว! ✨");
     }
 
@@ -1592,10 +1573,12 @@
       const peekPaper = document.getElementById("bday-peek-paper");
       const hintEl = document.getElementById("bday-envelope-hint");
       if (bdayEnvelopeTapStage === 0) {
+        playClickSfx();
         bdayEnvelopeTapStage = 1;
         peekPaper?.classList.add("bday-letter-peek");
         if (hintEl) hintEl.textContent = "กระดาษโผล่ออกมาแล้ว! แตะอีกครั้งเพื่อเข้าสู่หน้าปฏิทิน";
       } else {
+        playEnvelopeSfx();
         bdayEnvelopeTapStage = 2;
         document.getElementById("bday-step-envelope").classList.add("hidden");
         document.getElementById("bday-step-journey").classList.remove("hidden");
@@ -1607,6 +1590,7 @@
       if (isCandleBlownOut) return;
       isCandleBlownOut = true;
       stopMicBlowDetection();
+      playGachaWinSfx();
       document.getElementById("cake-flame")?.classList.add("hidden");
       document.getElementById("cake-smoke")?.classList.remove("hidden");
       const buttons = document.getElementById("cake-action-buttons");
@@ -1888,6 +1872,7 @@
     }
 
     function openGalleryModal(index) {
+      playClickSfx();
       const item = MEMORIES[index];
       if (!item) return;
       document.getElementById("modal-img").src = item.image;
@@ -1914,6 +1899,7 @@
     }
 
     function undoCanvas() {
+      playClickSfx();
       if (!canvas || !ctx || undoStack.length === 0) return showToast("ไม่มีขั้นตอนให้ย้อนกลับแล้ว");
       const img = new Image();
       img.onload = () => {
@@ -1945,6 +1931,7 @@
     }
 
     function selectStamp(emoji, btnEl) {
+      playClickSfx();
       selectedStamp = emoji;
       isStampMode = true;
       isEraserMode = false;
@@ -1963,6 +1950,7 @@
 
     function stampAtPosition(pos) {
       if (!ctx) return;
+      playClickSfx();
       const size = Math.max(24, Math.min(64, brushSize * 3.2 + 16));
       ctx.save();
       ctx.font = `${size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
@@ -1975,6 +1963,7 @@
     }
 
     function toggleEraser() {
+      playClickSfx();
       isStampMode = false;
       clearStampHighlight();
       isEraserMode = !isEraserMode;
@@ -2059,6 +2048,7 @@
     }
 
     function setBrushColor(color, btnEl) {
+      playClickSfx();
       brushColor = color;
       isEraserMode = false;
       isStampMode = false;
@@ -2069,6 +2059,7 @@
     }
 
     function setBrushSize(size, btnEl) {
+      playClickSfx();
       brushSize = size;
       document.querySelectorAll(".size-btn").forEach((b) => {
         b.classList.remove("bg-champagne-400", "text-wine-950");
@@ -2079,6 +2070,7 @@
     }
 
     function clearCanvas() {
+      playClickSfx();
       if (!canvas || !ctx) return;
       saveCanvasSnapshot();
       ctx.save();
@@ -2090,6 +2082,7 @@
     }
 
     function downloadDrawing() {
+      playGachaWinSfx();
       if (!canvas) return;
       const link = document.createElement("a");
       link.download = "our-anniversary-drawing.png";
@@ -2120,12 +2113,14 @@
 
       const interval = setInterval(() => {
         ticks++;
+        playGachaTickSfx();
         if (s1) s1.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
         if (s2) s2.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
         if (s3) s3.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
 
         if (ticks >= 14) {
           clearInterval(interval);
+          playGachaWinSfx();
           [s1, s2, s3].forEach((el) => el?.classList.remove("slot-spinning"));
           if (s1) s1.textContent = chosen.icon;
           if (s2) s2.textContent = "❤️";
@@ -2149,8 +2144,15 @@
        7. จดหมาย & หน้าปิดท้าย
        ===================================================================== */
     function openLoveLetter() {
+      playEnvelopeSfx();
       document.getElementById("envelope-closed").classList.add("hidden");
       document.getElementById("letter-opened").classList.remove("hidden");
+      const letterCornerVideo = document.getElementById("letter-corner-video");
+      if (letterCornerVideo) {
+        letterCornerVideo.loop = true;
+        letterCornerVideo.muted = true;
+        letterCornerVideo.play().catch(() => {});
+      }
       spawnPetalShower(24);
     }
 
@@ -2178,18 +2180,24 @@
     }
 
     window.addEventListener("load", () => {
-      initTicketTearGesture();
-      initAudioPlayer();
-      renderBirthdaySurpriseContent();
-      updateRelationshipCounter();
-      updateNextAnniversaryCountdown();
-      updateBirthdayCountdown();
-      setInterval(() => {
+      try {
+        initTicketTearGesture();
+        initAudioPlayer();
+        renderBirthdaySurpriseContent();
         updateRelationshipCounter();
         updateNextAnniversaryCountdown();
         updateBirthdayCountdown();
-      }, 1000);
-      renderGallery();
+        setInterval(() => {
+          try {
+            updateRelationshipCounter();
+            updateNextAnniversaryCountdown();
+            updateBirthdayCountdown();
+          } catch {}
+        }, 1000);
+        renderGallery();
+      } catch (err) {
+        console.warn("Preview init fallback:", err);
+      }
     });
 
     window.addEventListener("resize", () => {
