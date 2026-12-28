@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MUSEUM OF US | Special Anniversary & Birthday Exhibition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: {
+              950: '#24050A',
+              900: '#3D0A12',
+              800: '#58101C',
+              700: '#751827',
+            },
+            cream: {
+              50: '#FCF9F4',
+              100: '#F6EFE6',
+              200: '#EAE0D2',
+            },
+            champagne: {
+              300: '#F0D9A8',
+              400: '#E5C687',
+              500: '#C9A45C',
+              600: '#A6813B',
+            }
+          },
+          fontFamily: {
+            serifEn: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            sansTh: ['"Prompt"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fallback CSS เต็มรูปแบบ กัน Tailwind CDN ถูกบล็อกใน Acode Preview */
+    .hidden { display: none !important; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .bottom-6 { bottom: 1.5rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-10 { z-index: 10; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+
+    .w-full { width: 100%; }
+    .max-w-xs { max-width: 20rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-7 { padding: 1.75rem; }
+    .p-8 { padding: 2rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-7 { gap: 1.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-20 > * + * { margin-top: 5rem; }
+
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-t-full { border-top-left-radius: 9999px; border-top-right-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55); }
+
+    .bg-wine-950 { background-color: #24050A; }
+    .bg-wine-950\/80 { background-color: rgba(36, 5, 10, 0.8); }
+    .bg-wine-950\/90 { background-color: rgba(36, 5, 10, 0.9); }
+    .bg-wine-900 { background-color: #3D0A12; }
+    .bg-wine-900\/70 { background-color: rgba(61, 10, 18, 0.7); }
+    .bg-wine-900\/75 { background-color: rgba(61, 10, 18, 0.75); }
+    .bg-wine-900\/80 { background-color: rgba(61, 10, 18, 0.8); }
+    .bg-wine-800 { background-color: #58101C; }
+    .bg-cream-50 { background-color: #FCF9F4; }
+    .bg-cream-100 { background-color: #F6EFE6; }
+    .bg-champagne-400 { background-color: #E5C687; }
+    .bg-white { background-color: #FFFFFF; }
+    .bg-neutral-950 { background-color: #0A0A0A; }
+    .bg-neutral-100 { background-color: #F5F5F5; }
+
+    .text-wine-950 { color: #24050A; }
+    .text-wine-900 { color: #3D0A12; }
+    .text-wine-800 { color: #58101C; }
+    .text-wine-700 { color: #751827; }
+    .text-neutral-800 { color: #262626; }
+    .text-cream-50 { color: #FCF9F4; }
+    .text-cream-100 { color: #F6EFE6; }
+    .text-cream-200 { color: #EAE0D2; }
+    .text-champagne-300 { color: #F0D9A8; }
+    .text-champagne-400 { color: #E5C687; }
+
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-36 { width: 9rem; }
+    .h-36 { height: 9rem; }
+    .w-44 { width: 11rem; }
+    .h-44 { height: 11rem; }
+    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+    .object-cover { object-fit: cover; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid { display: grid; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:w-32 { width: 8rem; }
+      .sm\:w-40 { width: 10rem; }
+      .sm\:h-40 { height: 10rem; }
+      .sm\:w-52 { width: 13rem; }
+      .sm\:h-52 { height: 13rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:inline { display: inline; }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #24050A;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(117, 24, 39, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(88, 16, 28, 0.45) 0%, transparent 55%);
+      color: #F6EFE6;
+      font-family: 'Prompt', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* รอยปรุของตั๋วเข้าชม */
+    .ticket-perforation {
+      position: relative;
+    }
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background-color: #24050A;
+      border-radius: 9999px;
+      z-index: 10;
+    }
+    @media (min-width: 640px) {
+      .ticket-perforation::before {
+        top: -12px;
+        right: 128px;
+      }
+      .ticket-perforation::after {
+        bottom: -12px;
+        right: 128px;
+      }
+    }
+    @media (max-width: 639px) {
+      .ticket-perforation::before {
+        left: -12px;
+        bottom: 84px;
+      }
+      .ticket-perforation::after {
+        right: -12px;
+        bottom: 84px;
+      }
+    }
+
+    /* เอฟเฟกต์หางตั๋วตอนฉีก */
+    .ticket-stub {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .ticket-stub.is-torn {
+      transform: translate3d(110px, -46px, 0) rotate(22deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes ticketScanSweep {
+      0% { transform: translateX(-120%); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateX(260%); opacity: 0; }
+    }
+    .ticket-scan-beam {
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(229, 198, 135, 0.55), transparent);
+      transform: translateX(-120%);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .ticket-scanning .ticket-scan-beam {
+      animation: ticketScanSweep 0.55s ease-out forwards;
+    }
+    .ticket-torn-shake {
+      animation: shakeError 0.28s ease-in-out;
+    }
+
+    /* เอฟเฟกต์เปิดประตูแบบ 3D Perspective */
+    .door-perspective {
+      perspective: 1400px;
+    }
+    .door-panel-left {
+      transform-origin: left center;
+      transition: transform 1.4s cubic-bezier(0.25, 1, 0.35, 1);
+    }
+    .door-panel-right {
+      transform-origin: right center;
+      transition: transform 1.4s cubic-bezier(0.25, 1, 0.35, 1);
+    }
+    .doors-open .door-panel-left {
+      transform: rotateY(-108deg);
+    }
+    .doors-open .door-panel-right {
+      transform: rotateY(108deg);
+    }
+    .doors-open {
+      opacity: 0;
+      transition: opacity 0.6s ease 0.85s;
+    }
+    .vinyl-spinning {
+      animation: spinVinyl 7s linear infinite;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    @keyframes slotPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .slot-spinning {
+      animation: slotPulse 0.18s infinite;
+    }
+
+    .vintage-letter-paper {
+      background-color: #FCF9F4;
+      background-image: linear-gradient(to bottom, rgba(201, 164, 92, 0.08) 1px, transparent 1px);
+      background-size: 100% 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .anniv-tilt-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform-origin: center center;
+    }
+    .anniv-tilt-card:nth-child(4n+1) { transform: rotate(-2.2deg); }
+    .anniv-tilt-card:nth-child(4n+2) { transform: rotate(2.1deg); }
+    .anniv-tilt-card:nth-child(4n+3) { transform: rotate(-1.6deg); }
+    .anniv-tilt-card:nth-child(4n+4) { transform: rotate(2.4deg); }
+
+    .anniv-tilt-card:hover,
+    .anniv-tilt-card:focus-within {
+      transform: rotate(0deg) translateY(-4px) scale(1.015);
+      z-index: 10;
+    }
+
+    .anniv-photo-tilt {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anniv-tilt-card:nth-child(odd) .anniv-photo-tilt { transform: rotate(-1.2deg); }
+    .anniv-tilt-card:nth-child(even) .anniv-photo-tilt { transform: rotate(1.2deg); }
+    .anniv-tilt-card:hover .anniv-photo-tilt { transform: rotate(0deg); }
+
+    .secret-note-overlay {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .anniv-tilt-card:hover .secret-note-overlay,
+    .anniv-tilt-card.is-peeking .secret-note-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,198,135,0.65) 0%, rgba(229,198,135,0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatParticle 9s infinite ease-in-out;
+    }
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-25px) scale(1.2); opacity: 0.7; }
+    }
+
+    .falling-petal {
+      position: fixed;
+      top: -32px;
+      pointer-events: none;
+      z-index: 45;
+      user-select: none;
+      will-change: transform, opacity;
+      animation-name: petalFall;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translate3d(var(--drift-x, 45px), 105vh, 0) rotate(var(--spin-deg, 360deg)); opacity: 0; }
+    }
+
+    input[type="range"].mp3-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(246, 239, 230, 0.16);
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].mp3-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #E5C687;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(229, 198, 135, 0.7);
+    }
+
+    .bday-letter-peek { transform: translateY(-22px); }
+    .bday-letter-popout { animation: letterSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes letterSlideUp {
+      0% { opacity: 0; transform: translateY(36px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .calendar-circle-highlight {
+      position: relative;
+      z-index: 1;
+      color: #24050A;
+      font-weight: 700;
+    }
+    .calendar-circle-highlight::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #F0D9A8, #E5C687);
+      border: 2px solid #C9A45C;
+      box-shadow: 0 0 14px rgba(229, 198, 135, 0.65);
+      z-index: -1;
+    }
+
+    @keyframes candleFlicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: translateX(-50%) scale(1.08, 0.92) rotate(3deg); opacity: 1; }
+    }
+    .candle-flame { animation: candleFlicker 0.85s infinite ease-in-out; }
+    @keyframes smokeRise {
+      0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-45%, -34px) scale(1.6); }
+    }
+    .candle-smoke { animation: smokeRise 1.6s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-champagne-400 selection:text-wine-950">
+
+  <div class="sparkle-particle w-32 h-32 top-10 left-8"></div>
+  <div class="sparkle-particle w-48 h-48 bottom-16 right-10" style="animation-delay: 2.5s;"></div>
+  <div class="sparkle-particle w-24 h-24 top-1/2 left-1/3" style="animation-delay: 4.5s;"></div>
+
+  <!-- แถบควบคุมด้านบน -->
+  <header id="top-nav" class="hidden sticky top-0 z-40 w-full backdrop-blur-md bg-wine-950/80 border-b border-champagne-400/20 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-champagne-400 animate-pulse"></span>
+        <span class="font-serifEn tracking-[0.2em] text-sm sm:text-base text-champagne-300 font-semibold">MUSEUM OF US</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="sfx-toggle-btn" onclick="toggleSfx()" class="px-3 py-1.5 rounded-full border border-champagne-400/30 bg-wine-900/70 hover:bg-wine-800 text-champagne-300 text-xs transition active:scale-95" title="เปิด/ปิดเสียงเอฟเฟกต์">
+          <span id="sfx-icon">🔊</span>
+        </button>
+        <button id="music-toggle-btn" onclick="playClickSfx(); toggleMusic();" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-champagne-400/40 bg-wine-900/80 hover:bg-wine-800 text-cream-100 text-xs transition active:scale-95">
+          <span id="music-icon">🎵</span>
+          <span id="music-label" class="hidden sm:inline">เล่นเพลงคลอ</span>
+        </button>
+        <button onclick="playClickSfx(); resetToTicket();" class="px-3 py-1.5 rounded-full border border-champagne-400/20 text-champagne-300/80 hover:text-cream-50 text-xs transition">
+          ตั๋วเข้าชม
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: หน้าตั๋วเข้าชม -->
+  <main id="screen-ticket" class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8">
+    <div class="text-center mb-6">
+      <p class="font-serifEn tracking-[0.35em] text-xs sm:text-sm text-champagne-400 uppercase mb-1">Private Exhibition</p>
+      <h1 class="font-serifEn text-2xl sm:text-3xl text-cream-100 italic">A Special Journey For You</h1>
+    </div>
+
+    <div id="ticket-card" class="ticket-perforation w-full max-w-xl bg-cream-100 text-wine-950 rounded-2xl shadow-2xl border-2 border-champagne-400 overflow-hidden flex flex-col sm:flex-row transition-transform duration-300">
+      <div class="ticket-scan-beam"></div>
+      <div class="flex-1 p-6 sm:p-8 flex flex-col justify-between border-b-2 sm:border-b-0 sm:border-r-2 border-dashed border-wine-800/30 relative">
+        <div class="border border-wine-800/25 rounded-xl p-5 flex flex-col items-center text-center h-full justify-between">
+          <div class="w-full flex justify-between items-center text-[10px] tracking-[0.2em] text-wine-700 font-semibold uppercase">
+            <span>EXHIBITION OF OUR LOVE</span>
+            <span>ADMIT TWO</span>
+          </div>
+
+          <div class="my-6">
+            <h2 class="font-serifEn text-3xl sm:text-4xl font-bold tracking-wider text-wine-900 leading-tight">
+              MUSEUM<br><span class="text-xl sm:text-2xl font-normal italic">OF US</span>
+            </h2>
+            <div class="w-16 h-[1px] bg-champagne-500 mx-auto my-3"></div>
+            <p class="text-xs sm:text-sm text-wine-800/80 font-light">
+              ยินดีต้อนรับสู่หอศิลป์แห่งความทรงจำของเราสองคน
+            </p>
+          </div>
+
+          <div class="w-full max-w-xs space-y-2">
+            <div class="w-full h-1.5 rounded-full bg-wine-900/15 overflow-hidden">
+              <div id="tear-progress-bar" class="h-full w-0 bg-wine-900 transition-all duration-500"></div>
+            </div>
+            <button id="scan-ticket-btn" onclick="triggerTicketTearScan();" class="w-full px-6 py-3 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm tracking-wider font-medium shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+              <span>แตะเพื่อสแกนตั๋วเข้าชม</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- หางตั๋วสำหรับเอฟเฟกต์ฉีก -->
+      <div id="ticket-tear-stub" class="ticket-stub w-full sm:w-32 bg-wine-900 text-champagne-300 p-4 flex sm:flex-col items-center justify-between sm:justify-center gap-2 select-none relative">
+        <span class="text-[10px] tracking-[0.2em] uppercase opacity-80 sm:-rotate-90 sm:whitespace-nowrap">✂ ADMIT ONE</span>
+        <div class="font-serifEn text-lg sm:text-xl font-bold tracking-widest text-cream-50 sm:my-6">
+          NO. 014
+        </div>
+        <div class="flex items-center gap-1 opacity-70">
+          <span class="inline-block w-1 h-4 bg-champagne-400"></span>
+          <span class="inline-block w-0.5 h-4 bg-champagne-400"></span>
+          <span class="inline-block w-1.5 h-4 bg-champagne-400"></span>
+          <span class="inline-block w-0.5 h-4 bg-champagne-400"></span>
+          <span class="inline-block w-1 h-4 bg-champagne-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <p id="tear-hint-text" class="mt-6 text-xs text-champagne-300/75 text-center">
+      คำใบ้รหัสผ่าน 4 หลัก: <span class="underline text-champagne-300 font-medium">1104</span>
+    </p>
+  </main>
+
+  <!-- Modal PIN 4 หลัก -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="pin-box" class="w-full max-w-xs bg-wine-900 border border-champagne-400/40 rounded-3xl p-6 shadow-2xl text-center">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-[11px] uppercase tracking-widest text-champagne-400">Security Check</span>
+        <button onclick="playClickSfx(); closePinModal();" class="w-7 h-7 rounded-full bg-wine-800/80 text-cream-200 hover:text-white flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <h3 class="text-lg font-medium text-cream-50 mb-1">ใส่รหัสผ่าน 4 หลัก</h3>
+      <p id="pin-hint" class="text-xs text-champagne-300/80 mb-5">คำใบ้: วันครบรอบของเรา (1104)</p>
+
+      <div class="flex justify-center gap-4 mb-6">
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border border-champagne-400 transition-all duration-200"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border border-champagne-400 transition-all duration-200"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border border-champagne-400 transition-all duration-200"></div>
+        <div class="pin-dot w-3.5 h-3.5 rounded-full border border-champagne-400 transition-all duration-200"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto">
+        <button onclick="pressPin('1')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">1</button>
+        <button onclick="pressPin('2')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">2</button>
+        <button onclick="pressPin('3')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">3</button>
+        <button onclick="pressPin('4')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">4</button>
+        <button onclick="pressPin('5')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">5</button>
+        <button onclick="pressPin('6')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">6</button>
+        <button onclick="pressPin('7')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">7</button>
+        <button onclick="pressPin('8')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">8</button>
+        <button onclick="pressPin('9')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">9</button>
+        <button onclick="clearPin()" class="h-14 rounded-2xl bg-wine-950/60 hover:bg-wine-800 text-xs text-champagne-300 transition active:scale-90">ล้าง</button>
+        <button onclick="pressPin('0')" class="h-14 rounded-2xl bg-wine-800/70 hover:bg-wine-700 border border-champagne-400/20 text-xl font-sansTh text-cream-50 transition active:scale-90">0</button>
+        <button onclick="backspacePin()" class="h-14 rounded-2xl bg-wine-950/60 hover:bg-wine-800 text-sm text-champagne-300 transition active:scale-90">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ประตูบานคู่เปิด -->
+  <section id="screen-door" class="hidden fixed inset-0 z-50 bg-wine-950 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md h-[78vh] max-h-[620px] door-perspective flex items-center justify-center">
+      <div class="absolute inset-0 rounded-t-full border-2 border-champagne-400/50 bg-gradient-to-b from-wine-800/50 to-wine-950 flex flex-col items-center justify-center text-center p-8">
+        <p class="font-serifEn tracking-[0.3em] text-xs text-champagne-400 uppercase mb-3">Welcome To</p>
+        <h2 class="font-serifEn text-3xl sm:text-4xl text-cream-50 font-semibold mb-3">OUR MUSEUM</h2>
+        <p class="text-sm text-cream-200/80 font-light">พื้นที่ที่เก็บทุกความทรงจำแสนพิเศษของเรา</p>
+      </div>
+
+      <div id="door-wrapper" class="relative w-full h-full flex rounded-t-full overflow-hidden border-2 border-champagne-400 shadow-2xl">
+        <div class="door-panel-left w-1/2 h-full bg-wine-900 border-r border-champagne-400/60 p-4 flex flex-col justify-between relative">
+          <div class="w-full h-1/2 border border-champagne-400/30 rounded-tl-full"></div>
+          <div class="w-full h-2/5 border border-champagne-400/30 rounded-sm"></div>
+          <div class="absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-12 rounded-full bg-champagne-400 shadow"></div>
+        </div>
+        <div class="door-panel-right w-1/2 h-full bg-wine-900 border-l border-champagne-400/60 p-4 flex flex-col justify-between relative">
+          <div class="w-full h-1/2 border border-champagne-400/30 rounded-tr-full"></div>
+          <div class="w-full h-2/5 border border-champagne-400/30 rounded-sm"></div>
+          <div class="absolute left-3 top-1/2 -translate-y-1/2 w-1.5 h-12 rounded-full bg-champagne-400 shadow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: เนื้อหาหลักภายในมิวเซียม -->
+  <div id="museum-content" class="hidden relative z-10 w-full max-w-4xl mx-auto px-4 py-8 space-y-20">
+
+    <!-- 3.0 ตัวนับเวลา + นับถอยหลังวันครบรอบครั้งถัดไป -->
+    <section class="text-center pt-2 space-y-5">
+      <div class="max-w-2xl mx-auto bg-gradient-to-b from-wine-900/90 to-wine-950/90 border border-champagne-400/45 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+        <p class="font-serifEn tracking-[0.3em] text-xs text-champagne-400 uppercase mb-2">Our Time Together</p>
+        <h2 id="relationship-title" class="font-serifEn text-xl sm:text-2xl text-cream-50 italic mb-5">Together Since Our Special Day</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+            <div id="counter-days" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">0</div>
+            <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Days / วัน</div>
+          </div>
+          <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+            <div id="counter-hours" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+            <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Hours / ชม.</div>
+          </div>
+          <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+            <div id="counter-minutes" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+            <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Minutes / นาที</div>
+          </div>
+          <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+            <div id="counter-seconds" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+            <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Seconds / วิ</div>
+          </div>
+        </div>
+
+        <p id="relationship-start-label" class="text-xs text-champagne-300/75 mt-4 font-light"></p>
+      </div>
+
+      <div class="max-w-xl mx-auto bg-wine-900/70 border border-champagne-400/35 rounded-2xl px-5 py-4 shadow-xl backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-center sm:text-left">
+          <p class="font-serifEn tracking-[0.22em] text-[10px] text-champagne-400 uppercase">Next Anniversary Countdown</p>
+          <p id="next-anniv-date-label" class="text-xs sm:text-sm text-cream-100 mt-0.5">วันครบรอบรอบถัดไป</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-champagne-300 tabular-nums bg-wine-950/75 border border-champagne-400/25 px-4 py-2 rounded-full">
+          <span>⏳ อีก</span>
+          <span id="next-anniv-days" class="font-semibold text-cream-50">0</span>
+          <span>วัน</span>
+          <span id="next-anniv-hms" class="text-champagne-300/85 text-xs">00:00:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.0.5 ปฏิทินวันครบรอบ -->
+    <section class="text-center">
+      <div class="max-w-lg mx-auto bg-wine-900/75 border border-champagne-400/35 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+        <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-1">Special Date</p>
+        <h2 id="anniv-cal-title" class="font-serifEn text-2xl sm:text-3xl text-cream-50 italic mb-5">Our Anniversary Calendar</h2>
+
+        <div class="bg-wine-950/75 border border-champagne-400/25 rounded-2xl p-4 sm:p-5">
+          <div id="anniv-cal-month-label" class="font-serifEn text-lg text-champagne-300 tracking-wider mb-3"></div>
+          <div class="grid grid-cols-7 gap-1 text-[10px] sm:text-xs text-champagne-400/80 uppercase font-medium mb-2">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="anniv-cal-grid" class="grid grid-cols-7 gap-1.5 text-xs sm:text-sm text-cream-100/85"></div>
+        </div>
+
+        <p id="anniv-cal-caption" class="text-xs text-champagne-300/80 mt-4 font-light"></p>
+      </div>
+    </section>
+
+    <!-- 3.1 เครื่องเล่นแผ่นเสียง MP3 -->
+    <section class="text-center pt-4">
+      <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Now Playing</p>
+      <h2 class="font-serifEn text-2xl sm:text-3xl text-cream-50 italic mb-6">Play Our Favorite Song</h2>
+
+      <div class="max-w-md mx-auto bg-wine-900/70 border border-champagne-400/30 rounded-3xl p-6 shadow-xl backdrop-blur-sm flex flex-col items-center">
+        <div class="relative w-44 h-44 sm:w-52 sm:h-52 mb-5 flex items-center justify-center">
+          <div id="vinyl-disc" class="w-full h-full rounded-full bg-neutral-950 border-4 border-neutral-800 shadow-2xl flex items-center justify-center relative overflow-hidden">
+            <div class="w-16 h-16 rounded-full bg-wine-800 border-2 border-champagne-400 flex flex-col items-center justify-center z-10 p-1 text-center">
+              <span class="font-serifEn text-[9px] text-champagne-300 leading-none">OUR SONG</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-wine-950 mt-1 border border-champagne-400/50"></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="mp3-track-title" class="font-medium text-cream-50 text-base">เพลงโปรดของเรา (song1.mp3)</h3>
+        <p id="mp3-track-artist" class="text-xs text-champagne-300/75 mt-1 mb-4">Our Anniversary Soundtrack</p>
+
+        <div class="w-full mb-5">
+          <input id="mp3-seek-bar" type="range" min="0" max="100" value="0" step="0.1" oninput="seekAudio(this.value)" class="w-full mp3-slider" />
+          <div class="flex justify-between text-[11px] text-champagne-300/80 tabular-nums mt-1.5">
+            <span id="mp3-current-time">00:00</span>
+            <span id="mp3-duration">00:00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="playClickSfx(); toggleMusic();" id="vinyl-play-btn" class="px-6 py-2.5 rounded-full bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-medium text-xs sm:text-sm transition active:scale-95 flex items-center gap-2 shadow-md">
+            <span id="vinyl-btn-icon">▶</span>
+            <span id="vinyl-btn-text">เปิดเพลงคลอเบาๆ</span>
+          </button>
+        </div>
+
+        <audio id="bg-audio-player" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- 3.2 แกลเลอรีความทรงจำ -->
+    <section>
+      <div class="text-center mb-8">
+        <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Exhibition Hall I</p>
+        <h2 class="font-serifEn text-2xl sm:text-3xl text-cream-50">GALLERY OF MEMORIES</h2>
+        <p class="text-xs sm:text-sm text-cream-200/75 mt-2">ชี้เมาส์หรือกดค้างที่รูปเพื่อแอบอ่านป้ายโน้ตลับ • แตะเพื่อเปิดดูเรื่องราวเต็ม</p>
+      </div>
+
+      <div id="gallery-container" class="flex flex-col sm:grid sm:grid-cols-2 gap-7 sm:gap-8 max-w-sm sm:max-w-none mx-auto pb-4"></div>
+    </section>
+
+    <!-- 3.3 กระดานวาดรูป -->
+    <section>
+      <div class="text-center mb-6">
+        <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Exhibition Hall II</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-cream-50">วาดอะไรไว้สักหน่อยสิ ✍️</h2>
+        <p class="text-xs sm:text-sm text-cream-200/75 mt-1">เขียนข้อความหรือวาดรูปน่ารักๆ ฝากไว้เป็นที่ระลึกในวันครบรอบของเรา</p>
+      </div>
+
+      <div class="max-w-lg mx-auto bg-wine-900/80 border border-champagne-400/35 rounded-3xl p-5 sm:p-6 shadow-2xl">
+        <div class="w-full aspect-[4/3] bg-cream-50 rounded-2xl overflow-hidden border-2 border-champagne-400/50 shadow-inner relative touch-none">
+          <canvas id="love-canvas" class="w-full h-full cursor-crosshair block"></canvas>
+          <span id="tool-mode-badge" class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-wine-950/75 text-champagne-300 text-[11px] backdrop-blur-sm">
+            ✏️ พู่กัน
+          </span>
+        </div>
+
+        <div class="mt-3.5 bg-wine-950/60 border border-champagne-400/20 rounded-2xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs text-champagne-300/90">โหมดสแตมป์น่ารักๆ:</span>
+            <button id="brush-mode-btn" onclick="playClickSfx(); disableStampMode();" class="hidden px-2.5 py-1 rounded-full bg-champagne-400 text-wine-950 text-[11px] font-medium transition active:scale-95">
+              กลับไปวาดพู่กัน ✏️
+            </button>
+          </div>
+          <div id="stamp-palette" class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="selectStamp('❤️', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">❤️</button>
+            <button type="button" onclick="selectStamp('🩷', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">🩷</button>
+            <button type="button" onclick="selectStamp('⭐', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">⭐</button>
+            <button type="button" onclick="selectStamp('✨', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">✨</button>
+            <button type="button" onclick="selectStamp('🎀', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">🎀</button>
+            <button type="button" onclick="selectStamp('🌹', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">🌹</button>
+            <button type="button" onclick="selectStamp('🧸', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">🧸</button>
+            <button type="button" onclick="selectStamp('🥂', this)" class="stamp-btn w-9 h-9 rounded-xl bg-wine-900/90 hover:bg-wine-800 border border-champagne-400/30 text-lg flex items-center justify-center transition active:scale-90">🥂</button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="color-palette">
+            <button onclick="setBrushColor('#3D0A12', this)" class="color-btn w-7 h-7 rounded-full bg-[#3D0A12] ring-2 ring-offset-2 ring-offset-wine-900 ring-champagne-400 transition" title="แดงไวน์"></button>
+            <button onclick="setBrushColor('#E11D48', this)" class="color-btn w-7 h-7 rounded-full bg-[#E11D48] transition" title="ชมพูโรส"></button>
+            <button onclick="setBrushColor('#F472B6', this)" class="color-btn w-7 h-7 rounded-full bg-[#F472B6] transition" title="ชมพูพาสเทล"></button>
+            <button onclick="setBrushColor('#1E293B', this)" class="color-btn w-7 h-7 rounded-full bg-[#1E293B] transition" title="ดำชาร์โคล"></button>
+            <button onclick="setBrushColor('#D97706', this)" class="color-btn w-7 h-7 rounded-full bg-[#D97706] transition" title="ทองอำพัน"></button>
+            <button onclick="setBrushColor('#059669', this)" class="color-btn w-7 h-7 rounded-full bg-[#059669] transition" title="เขียวมรกต"></button>
+            <button onclick="setBrushColor('#2563EB', this)" class="color-btn w-7 h-7 rounded-full bg-[#2563EB] transition" title="ฟ้าคราม"></button>
+            <button onclick="setBrushColor('#7C3AED', this)" class="color-btn w-7 h-7 rounded-full bg-[#7C3AED] transition" title="ม่วงลาเวนเดอร์"></button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="eraser-btn" onclick="toggleEraser()" class="px-3 py-1.5 rounded-full border border-champagne-400/40 bg-wine-950/70 hover:bg-wine-800 text-cream-100 text-xs transition active:scale-95 flex items-center gap-1.5">
+              <span>🧽</span>
+              <span>ยางลบ</span>
+            </button>
+            <button onclick="undoCanvas()" class="px-3 py-1.5 rounded-full border border-champagne-400/30 bg-wine-950/70 hover:bg-wine-800 text-champagne-300 text-xs transition active:scale-95">
+              ↶
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <span class="text-xs text-champagne-300/80">ขนาดหัวแปรง / ยางลบ:</span>
+          <div class="flex items-center gap-1.5 bg-wine-950/60 px-3 py-1.5 rounded-full border border-champagne-400/20">
+            <button onclick="setBrushSize(3, this)" class="size-btn px-2.5 py-0.5 rounded-full bg-champagne-400 text-wine-950 text-xs font-medium">S</button>
+            <button onclick="setBrushSize(6, this)" class="size-btn px-2.5 py-0.5 rounded-full text-cream-200 text-xs font-medium">M</button>
+            <button onclick="setBrushSize(12, this)" class="size-btn px-2.5 py-0.5 rounded-full text-cream-200 text-xs font-medium">L</button>
+            <button onclick="setBrushSize(22, this)" class="size-btn px-2.5 py-0.5 rounded-full text-cream-200 text-xs font-medium">XL</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <button onclick="clearCanvas()" class="py-2.5 px-4 rounded-xl border border-champagne-400/30 bg-wine-950/50 hover:bg-wine-800 text-cream-100 text-xs sm:text-sm transition active:scale-95">
+            ลบวาดใหม่
+          </button>
+          <button onclick="downloadDrawing()" class="py-2.5 px-4 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-medium text-xs sm:text-sm transition active:scale-95 shadow">
+            บันทึกภาพเก็บไว้ ↓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.4 ตู้สุ่มของขวัญ -->
+    <section>
+      <div class="text-center mb-6">
+        <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Exhibition Hall III</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-cream-50">ของที่ระลึกจากตู้สุ่ม 🎰</h2>
+        <p class="text-xs sm:text-sm text-cream-200/75 mt-1">ลองกดสุ่มรับคูปองตามใจหรือข้อความพิเศษสำหรับเธอ</p>
+      </div>
+
+      <div class="max-w-sm mx-auto bg-gradient-to-b from-wine-800 to-wine-900 border-2 border-champagne-400 rounded-3xl p-6 shadow-2xl text-center relative overflow-hidden">
+        <div class="inline-block px-4 py-1 rounded-full bg-wine-950 border border-champagne-400/40 text-champagne-300 font-serifEn tracking-[0.25em] text-xs mb-5">
+          L O V E &nbsp; G A C H A
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 bg-wine-950 p-4 rounded-2xl border border-champagne-400/30 mb-6 shadow-inner">
+          <div id="slot-1" class="h-20 rounded-xl bg-cream-100 flex items-center justify-center text-3xl shadow" style="font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;">💌</div>
+          <div id="slot-2" class="h-20 rounded-xl bg-cream-100 flex items-center justify-center text-3xl shadow" style="font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;">🌹</div>
+          <div id="slot-3" class="h-20 rounded-xl bg-cream-100 flex items-center justify-center text-3xl shadow" style="font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;">🧸</div>
+        </div>
+
+        <button id="spin-btn" onclick="spinLoveGacha()" class="w-full py-3.5 rounded-2xl bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-semibold text-sm tracking-wide shadow-lg transition active:scale-95">
+          กดสุ่มของขวัญเลย! ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- 3.5 ซองจดหมายปิดท้าย -->
+    <section class="pb-12">
+      <div class="text-center mb-6">
+        <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Final Chapter</p>
+        <h2 class="font-serifEn text-2xl sm:text-3xl text-cream-50 italic">A Special Letter Just For You</h2>
+      </div>
+
+      <div id="envelope-closed" onclick="openLoveLetter()" class="max-w-md mx-auto cursor-pointer group">
+        <div class="relative bg-wine-800 border-2 border-champagne-400/60 rounded-2xl p-8 sm:p-10 shadow-2xl text-center transition-transform duration-300 group-hover:scale-[1.02]">
+          <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center relative">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-600 shadow-lg flex items-center justify-center text-wine-950 font-serifEn font-bold text-xl border-2 border-champagne-200/60">
+              ♥
+            </div>
+          </div>
+          <p class="font-serifEn text-xl text-cream-50 mb-1">For My Favorite Person</p>
+          <p class="text-xs text-champagne-300/80 mb-5">แตะที่ตราประทับเพื่อเปิดอ่านจดหมาย</p>
+          <span class="inline-block px-5 py-2 rounded-full border border-champagne-400/50 text-xs text-champagne-300 group-hover:bg-champagne-400 group-hover:text-wine-950 transition">
+            TAP TO OPEN
+          </span>
+        </div>
+      </div>
+
+      <div id="letter-opened" class="hidden max-w-xl mx-auto vintage-letter-paper text-wine-950 rounded-2xl p-7 sm:p-10 border-2 border-champagne-400 relative">
+        <div class="flex justify-between items-start gap-4 border-b border-wine-800/20 pb-5 mb-6">
+          <div class="flex-1 pt-1">
+            <span class="text-[10px] tracking-[0.25em] uppercase text-wine-700 font-semibold">POSTCARD FROM MY HEART</span>
+            <h3 class="font-serifEn text-2xl sm:text-3xl font-bold text-wine-900 mt-1">Happy Anniversary</h3>
+          </div>
+          <div class="shrink-0 w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-champagne-500 shadow-md bg-cream-100 rotate-2">
+            <img id="anniv-letter-corner-img" src="" alt="Anniversary Memory" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-wine-900/90 font-normal">
+          <p>ถึงคนเก่งของเค้า,</p>
+          <p>
+            ขอบคุณที่เข้ามาเป็นความสุขและรอยยิ้มในทุกๆ วันนะ ตั้งแต่เดตแรกจนถึงวันนี้ ทุกช่วงเวลาที่ได้อยู่ด้วยกันคือความทรงจำที่เค้าอยากเก็บไว้ในมิวเซียมนี้ตลอดไปเลย
+          </p>
+          <p>
+            ไม่ว่าวันข้างหน้าจะเป็นยังไง ขอให้เราจับมือกันแบบนี้ไปเรื่อยๆ และสร้างความทรงจำดีๆ เพิ่มขึ้นอีกเยอะๆ เลยนะ รักเธอที่สุดเลยครับ ❤️
+          </p>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-wine-800/20 flex justify-end">
+          <button onclick="playClickSfx(); showClosingDoor();" class="px-6 py-2.5 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm transition active:scale-95">
+            จบการเข้าชมมิวเซียม →
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal ยังไม่จบน้า -->
+  <div id="not-over-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeNotOverModal()">
+    <div class="w-full max-w-xs sm:max-w-sm bg-cream-100 text-wine-950 border-2 border-champagne-400 rounded-3xl p-6 sm:p-7 text-center shadow-2xl" onclick="event.stopPropagation()">
+      <div class="w-16 h-16 mx-auto rounded-full bg-wine-900 text-3xl flex items-center justify-center mb-4 shadow-md">🎂</div>
+      <p class="font-serifEn text-xs tracking-[0.25em] text-wine-700 uppercase">SURPRISE CONTINUE</p>
+      <h3 class="text-2xl font-semibold text-wine-900 mt-1 mb-2">ยังไม่จบน้า ✨</h3>
+      <p class="text-xs sm:text-sm text-wine-800/85 leading-relaxed mb-6">
+        เซอร์ไพรส์วันครบรอบจบลงแล้ว แต่ยังมีเซอร์ไพรส์วันเกิดรออยู่อีกนะ ไปดูกันเลย!
+      </p>
+      <div class="flex flex-col gap-2.5">
+        <button onclick="playClickSfx(); goToBirthdaySurprisePageFromModal();" class="w-full py-3 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm font-medium transition active:scale-95 shadow-md">
+          ไปหน้าเซอร์ไพรส์วันเกิด 🎂 →
+        </button>
+        <button onclick="playClickSfx(); closeNotOverModal();" class="w-full py-2 rounded-full border border-wine-800/30 text-wine-800 hover:bg-wine-800/10 text-xs transition">
+          อยู่ต่ออีกนิด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: หน้าปิดท้าย -->
+  <section id="screen-closing" class="hidden fixed inset-0 z-50 bg-wine-950 flex flex-col items-center justify-center p-4 text-center">
+    <div class="w-full max-w-sm h-[68vh] max-h-[520px] rounded-t-full border-2 border-champagne-400 bg-wine-900/90 p-6 flex flex-col items-center justify-center relative shadow-2xl">
+      <div class="w-full h-full border border-champagne-400/35 rounded-t-full flex flex-col items-center justify-center p-6">
+        <p class="font-serifEn tracking-[0.35em] text-xs text-champagne-400 uppercase mb-3">Exhibition Closed</p>
+        <h2 class="font-serifEn text-4xl sm:text-5xl font-bold text-cream-50 tracking-wider mb-3">I LOVE YOU</h2>
+        <p class="text-xs text-champagne-300 font-medium mb-1">เซอร์ไพรส์วันครบรอบยังไม่หมดแค่นี้นะ!</p>
+        <p class="text-sm text-cream-200/80 font-light mb-6">ขอบคุณที่เดินเข้ามาดูทุกความทรงจำด้วยกัน ยังมีเซอร์ไพรส์วันเกิดรออยู่อีกหน้าหนึ่งนะ</p>
+
+        <div class="flex flex-col gap-3 w-full max-w-[240px]">
+          <button onclick="playClickSfx(); goToBirthdaySurprisePage();" class="px-6 py-3 rounded-full bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-semibold text-xs transition active:scale-95 shadow-lg">
+            ไปยังหน้าเซอร์ไพรส์วันเกิด 🎂 →
+          </button>
+          <button onclick="playClickSfx(); reenterMuseum();" class="px-6 py-2.5 rounded-full border border-champagne-400/60 text-champagne-300 hover:bg-champagne-400 hover:text-wine-950 text-xs transition">
+            กลับเข้าไปเดินชมอีกครั้ง
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4.5: หน้าเซอร์ไพรส์วันเกิด -->
+  <section id="screen-birthday-page" class="hidden relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-10 flex flex-col justify-center">
+    <div class="flex items-center justify-between mb-6">
+      <button onclick="playClickSfx(); backToMuseumFromBirthday();" class="px-4 py-2 rounded-full border border-champagne-400/40 bg-wine-900/80 hover:bg-wine-800 text-cream-100 text-xs transition active:scale-95">
+        ← กลับไปหน้าครบรอบ
+      </button>
+      <span class="font-serifEn tracking-[0.25em] text-xs text-champagne-400 uppercase">BIRTHDAY SURPRISE</span>
+    </div>
+
+    <div id="birthday-page-locked" class="max-w-2xl mx-auto w-full bg-gradient-to-b from-wine-900/95 to-wine-950/95 border border-champagne-400/45 rounded-3xl p-7 sm:p-9 shadow-2xl text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-wine-950 border border-champagne-400/30 text-champagne-300 text-xs mb-4">
+        <span>🎂</span>
+        <span>เซอร์ไพรส์วันครบรอบยังไม่หมด!</span>
+      </div>
+      <h2 class="font-serifEn text-2xl sm:text-3xl text-cream-50 mb-2">Birthday Surprise Countdown</h2>
+      <p id="birthday-page-unlock-label" class="text-xs sm:text-sm text-champagne-300/85 mb-6"></p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+          <div id="bday-page-days" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">0</div>
+          <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Days / วัน</div>
+        </div>
+        <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+          <div id="bday-page-hours" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+          <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Hours / ชม.</div>
+        </div>
+        <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+          <div id="bday-page-minutes" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+          <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Minutes / นาที</div>
+        </div>
+        <div class="bg-wine-950/80 border border-champagne-400/25 rounded-2xl py-3.5 px-2">
+          <div id="bday-page-seconds" class="font-sansTh text-2xl sm:text-3xl font-semibold text-champagne-300 tabular-nums">00</div>
+          <div class="text-[11px] tracking-widest text-cream-200/75 uppercase mt-1">Seconds / วิ</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-cream-200/75">เมื่อถึงวันและเวลาที่กำหนด หน้าเซอร์ไพรส์วันเกิดจะเปิดให้อ่านคำอวยพรและของขวัญทันที</p>
+    </div>
+
+    <div id="birthday-page-unlocked" class="hidden space-y-12">
+      <div id="bday-step-envelope" class="max-w-md mx-auto w-full text-center py-6">
+        <p class="font-serifEn tracking-[0.3em] text-xs text-champagne-400 uppercase mb-2">Special Delivery</p>
+        <h2 class="font-serifEn text-2xl sm:text-3xl text-cream-50 italic mb-8">A Birthday Letter For You</h2>
+
+        <div onclick="handleBirthdayEnvelopeTap()" class="relative mx-auto w-full max-w-sm pt-10 cursor-pointer select-none group">
+          <div id="bday-peek-paper" class="mx-auto w-[84%] h-28 bg-cream-50 text-wine-950 rounded-t-2xl border-2 border-champagne-400/80 shadow-lg px-5 pt-4 transition-transform duration-500 ease-out">
+            <p class="font-serifEn text-xs tracking-[0.2em] text-wine-700 uppercase">Happy Birthday</p>
+            <p class="text-xs text-wine-900/75 mt-1">ถึงคนพิเศษที่สุดในวันเกิดปีนี้...</p>
+          </div>
+
+          <div class="relative -mt-16 bg-gradient-to-b from-wine-800 to-wine-900 border-2 border-champagne-400 rounded-2xl p-7 shadow-2xl transition-transform duration-300 group-hover:scale-[1.01]">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-600 shadow-lg flex items-center justify-center text-wine-950 font-serifEn font-bold text-xl border-2 border-champagne-200/70">
+              🎂
+            </div>
+            <p class="font-serifEn text-lg text-cream-50">For The Birthday Star</p>
+            <p id="bday-envelope-hint" class="text-xs text-champagne-300/90 mt-1.5">แตะที่ซองจดหมาย 1 ครั้งเพื่อแง้มดูข้างใน</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="bday-step-journey" class="hidden space-y-16 pb-10">
+        <div class="bg-wine-900/75 border border-champagne-400/35 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+          <div class="text-center mb-6">
+            <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-1">Mark The Date</p>
+            <h3 class="font-serifEn text-2xl sm:text-3xl text-cream-50 italic">Your Special Birthday Calendar</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 flex flex-col items-center text-center bg-wine-950/65 border border-champagne-400/25 rounded-2xl p-5 relative">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-champagne-400 shadow-lg rotate-[-8deg] absolute -top-4 -left-3 bg-cream-100 z-10">
+                <img id="bday-cal-deco-1" src="" alt="Decorative Memory 1" class="w-full h-full object-cover" />
+              </div>
+
+              <div class="relative w-36 h-36 sm:w-40 sm:h-40 mt-4 mb-4 flex items-center justify-center">
+                <div id="bday-vinyl-disc" class="w-full h-full rounded-full bg-neutral-950 border-4 border-neutral-800 shadow-2xl flex items-center justify-center relative overflow-hidden">
+                  <div class="w-12 h-12 rounded-full bg-wine-800 border-2 border-champagne-400 flex flex-col items-center justify-center z-10 p-1 text-center">
+                    <span class="font-serifEn text-[8px] text-champagne-300 leading-none">PLAY</span>
+                    <span class="w-2 h-2 rounded-full bg-wine-950 mt-1 border border-champagne-400/50"></span>
+                  </div>
+                </div>
+              </div>
+
+              <h4 id="bday-song-title" class="font-medium text-cream-50 text-sm sm:text-base">เพลงพิเศษสำหรับวันเกิดเธอ</h4>
+              <p id="bday-song-artist" class="text-xs text-champagne-300/75 mt-1 mb-4">Birthday Special Track</p>
+
+              <button onclick="playClickSfx(); toggleMusic();" class="px-5 py-2.5 rounded-full bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-medium text-xs sm:text-sm transition active:scale-95 flex items-center gap-2 shadow-md">
+                <span id="bday-music-icon">▶</span>
+                <span id="bday-music-text">เปิดเพลงคลอ</span>
+              </button>
+            </div>
+
+            <div class="md:col-span-7 bg-wine-950/75 border border-champagne-400/30 rounded-2xl p-5 sm:p-6 relative">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-champagne-400 shadow-lg rotate-[7deg] absolute -top-4 -right-3 bg-cream-100 z-10">
+                <img id="bday-cal-deco-2" src="" alt="Decorative Memory 2" class="w-full h-full object-cover" />
+              </div>
+
+              <div class="flex items-center justify-between border-b border-champagne-400/20 pb-3 mb-4 pr-12">
+                <span id="bday-cal-month-label" class="font-serifEn text-lg sm:text-xl text-champagne-300 tracking-wider"></span>
+                <span class="text-xs text-champagne-400/80">🎂</span>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-[10px] sm:text-xs text-champagne-400/80 uppercase font-medium text-center mb-2">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+              </div>
+              <div id="bday-cal-grid" class="grid grid-cols-7 gap-1.5 text-xs sm:text-sm text-cream-100/85 text-center"></div>
+
+              <p id="bday-cal-caption" class="text-xs text-champagne-300/85 mt-4 text-center font-light"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-xl mx-auto">
+          <div class="text-center mb-5">
+            <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-1">Birthday Letter</p>
+            <h3 class="text-xl sm:text-2xl font-medium text-cream-50">คำอวยพรสำหรับวันเกิดปีนี้ 💌</h3>
+          </div>
+
+          <div class="bday-letter-popout vintage-letter-paper text-wine-950 rounded-2xl p-6 sm:p-10 border-2 border-champagne-400 relative">
+            <div class="flex items-start justify-between gap-4 border-b border-wine-800/20 pb-5 mb-6">
+              <div class="flex-1 pt-1">
+                <span class="text-[10px] tracking-[0.25em] uppercase text-wine-700 font-semibold">HAPPY BIRTHDAY SURPRISE</span>
+                <h2 id="birthday-page-heading" class="font-serifEn text-2xl sm:text-3xl font-bold text-wine-900 mt-1">Happy Birthday! 🎉</h2>
+                <p class="text-xs text-wine-700/80 mt-1">Wish Made on Your Special Day</p>
+              </div>
+
+              <div class="shrink-0 w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-champagne-500 shadow-md bg-cream-100 rotate-2">
+                <img id="birthday-letter-corner-img" src="" alt="Birthday Memory" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div id="birthday-page-body" class="space-y-3.5 text-sm sm:text-base leading-relaxed text-wine-900/90"></div>
+
+            <div class="mt-7 pt-4 border-t border-wine-800/20 flex items-center justify-between gap-3">
+              <span id="birthday-page-gift" class="text-xs sm:text-sm font-medium text-wine-800"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-lg mx-auto bg-gradient-to-b from-wine-900/90 to-wine-950/90 border border-champagne-400/45 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+          <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-1">Birthday Wish Paper</p>
+          <h3 class="text-2xl sm:text-3xl font-medium text-cream-50 mb-2">เขียนคำอธิษฐานของเธอ ✨</h3>
+          <p class="text-xs sm:text-sm text-cream-200/80 mb-5">พิมพ์คำอธิษฐานลงบนกระดาษด้านล่าง แล้วกดบันทึกเป็นรูปภาพเก็บไว้ได้เลย</p>
+
+          <div class="vintage-letter-paper text-wine-950 rounded-2xl p-5 sm:p-6 border-2 border-champagne-400 text-left mb-5 shadow-inner">
+            <div class="flex items-center justify-between border-b border-wine-800/20 pb-2 mb-3">
+              <span class="font-serifEn text-xs tracking-[0.2em] uppercase text-wine-700 font-semibold">MY BIRTHDAY WISH</span>
+              <span id="wish-paper-date" class="text-[11px] text-wine-700/80"></span>
+            </div>
+            <textarea id="birthday-wish-input" rows="4" placeholder="พิมพ์สิ่งที่อยากอธิษฐานในปีนี้ได้เลย..." class="w-full bg-transparent border-none focus:outline-none text-sm sm:text-base text-wine-950 placeholder:text-wine-800/40 resize-none leading-relaxed"></textarea>
+          </div>
+
+          <button onclick="playClickSfx(); downloadWishAsImage();" class="w-full sm:w-auto px-6 py-3 rounded-full bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-semibold text-xs sm:text-sm transition active:scale-95 shadow-lg">
+            บันทึกคำอธิษฐานเป็นรูปภาพ ↓
+          </button>
+        </div>
+
+        <div class="max-w-lg mx-auto bg-gradient-to-b from-wine-900/90 to-wine-950/90 border border-champagne-400/45 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+          <p class="font-serifEn tracking-[0.28em] text-xs text-champagne-400 uppercase mb-2">Final Step</p>
+          <h3 class="text-2xl sm:text-3xl font-medium text-cream-50 mb-2">เป่าเค้กวันเกิดกัน! 🎂</h3>
+          <p class="text-xs sm:text-sm text-cream-200/80 mb-6">กดปุ่มหรือเป่าผ่านไมโครโฟนเพื่อดับเทียนและฉลองวันเกิดกัน</p>
+
+          <div class="relative w-48 h-48 mx-auto mb-6 flex flex-col items-center justify-end select-none">
+            <div class="relative flex flex-col items-center z-10 -mb-1">
+              <div id="cake-flame" class="candle-flame w-5 h-8 rounded-full bg-gradient-to-t from-amber-500 via-yellow-300 to-white shadow-[0_0_20px_rgba(251,191,36,0.95)] mb-1"></div>
+              <div id="cake-smoke" class="hidden candle-smoke absolute -top-5 left-1/2 text-lg text-cream-200/80">〰️</div>
+              <div class="w-3 h-11 rounded-t-sm bg-gradient-to-b from-cream-50 to-champagne-300 border border-champagne-500/40"></div>
+            </div>
+
+            <div class="w-32 h-11 rounded-t-2xl bg-cream-100 border-b-4 border-rose-300 shadow-inner flex items-center justify-around px-3">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span class="w-2 h-2 rounded-full bg-champagne-500"></span>
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            </div>
+            <div class="w-44 h-14 rounded-t-xl rounded-b-lg bg-wine-700 border-t-4 border-cream-50 shadow-xl flex items-center justify-center">
+              <span class="font-serifEn text-[11px] tracking-[0.25em] text-champagne-300 uppercase">HAPPY BIRTHDAY</span>
+            </div>
+            <div class="w-52 h-2.5 rounded-full bg-champagne-400/90 shadow-md mt-0.5"></div>
+          </div>
+
+          <div id="cake-action-buttons" class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button onclick="blowOutBirthdayCandle()" class="px-6 py-3 rounded-full bg-champagne-400 hover:bg-champagne-300 text-wine-950 font-semibold text-xs sm:text-sm transition active:scale-95 shadow-lg">
+              เป่าเทียนวันเกิด 🌬️
+            </button>
+            <button id="mic-blow-btn" onclick="playClickSfx(); startMicBlowDetection();" class="px-6 py-3 rounded-full border border-champagne-400/50 bg-wine-950/70 hover:bg-wine-800 text-champagne-300 text-xs sm:text-sm transition active:scale-95">
+              ใช้ไมค์เป่าเทียนจริง 🎙️
+            </button>
+          </div>
+          <p id="mic-status-text" class="hidden text-xs text-champagne-300 mt-3 animate-pulse">กำลังฟังเสียงลมเป่า... ลองเป่าใส่ไมโครโฟนได้เลย!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <div id="bday-candle-done-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeCandleDoneModal()">
+    <div class="w-full max-w-xs sm:max-w-sm bg-cream-100 text-wine-950 border-2 border-champagne-400 rounded-3xl p-6 sm:p-7 text-center shadow-2xl" onclick="event.stopPropagation()">
+      <div class="w-16 h-16 mx-auto rounded-full bg-wine-900 text-3xl flex items-center justify-center mb-4 shadow-md">🎉</div>
+      <p class="font-serifEn text-xs tracking-[0.25em] text-wine-700 uppercase">HAPPY BIRTHDAY</p>
+      <h3 class="text-xl sm:text-2xl font-semibold text-wine-900 mt-1 mb-2">เป่าเทียนสำเร็จแล้ว! ✨</h3>
+      <p class="text-xs sm:text-sm text-wine-800/85 leading-relaxed mb-6">
+        ขอให้ทุกคำอธิษฐานของเธอเป็นจริงนะ สุขสันต์วันเกิดและรักเธอมากๆ เลยครับ ❤️
+      </p>
+      <button onclick="playClickSfx(); closeCandleDoneModal(); spawnPetalShower(32);" class="w-full py-3 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm font-medium transition active:scale-95 shadow-md">
+        โปรยฉลองอีกครั้ง ✨
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-champagne-400 text-wine-950 text-xs font-medium shadow-xl">
+    บันทึกภาพเรียบร้อยแล้ว!
+  </div>
+
+  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeGalleryModal()">
+    <div class="w-full max-w-md bg-wine-900 border border-champagne-400/50 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="aspect-[4/3] w-full bg-wine-950 relative">
+        <img id="modal-img" src="" alt="Memory Detail" class="w-full h-full object-cover" />
+        <button onclick="playClickSfx(); closeGalleryModal();" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-wine-950/80 text-cream-50 hover:bg-wine-800 flex items-center justify-center text-sm border border-champagne-400/30">✕</button>
+      </div>
+      <div class="p-6 text-center">
+        <p id="modal-no" class="font-serifEn text-xs tracking-[0.25em] text-champagne-400 uppercase"></p>
+        <h3 id="modal-title" class="text-xl font-medium text-cream-50 mt-1 mb-2"></h3>
+        <p id="modal-desc" class="text-xs sm:text-sm text-cream-200/85 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="gacha-modal" class="hidden fixed inset-0 z-50 bg-wine-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeGachaModal()">
+    <div class="w-full max-w-xs sm:max-w-sm bg-cream-100 text-wine-950 border-2 border-champagne-400 rounded-3xl p-6 text-center shadow-2xl" onclick="event.stopPropagation()">
+      <div id="gacha-prize-icon" class="w-16 h-16 mx-auto rounded-full bg-wine-900 text-3xl flex items-center justify-center mb-3 shadow-md">🎟️</div>
+      <p class="font-serifEn text-[11px] tracking-[0.25em] text-wine-700 uppercase">CONGRATULATIONS</p>
+      <h3 id="gacha-prize-title" class="text-xl font-semibold text-wine-900 mt-1 mb-2"></h3>
+      <p id="gacha-prize-desc" class="text-xs sm:text-sm text-wine-800/85 leading-relaxed mb-5"></p>
+      <button onclick="playClickSfx(); closeGachaModal();" class="w-full py-2.5 rounded-full bg-wine-900 hover:bg-wine-800 text-cream-50 text-xs sm:text-sm font-medium transition">
+        เก็บคูปองนี้ไว้ ♥
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. ค่า Config หลัก (แก้ไขชื่อเพลง, วันที่, รูปภาพ, รหัสผ่าน ได้ที่นี่)
+       ===================================================================== */
+    const CORRECT_PIN = "1104";
+    const RELATIONSHIP_START_ISO = "2024-11-04T00:00:00+07:00";
+    const BIRTHDAY_UNLOCK_ISO = "2026-12-28T00:00:00+07:00";
+    const ANNIVERSARY_LETTER_IMAGE = "A4.jpg";
+
+    const ANNIV_SONG_CONFIG = {
+      title: "ชีวิตคืออะไร - THE TOYS",
+      artist: "Our Anniversary Soundtrack",
+      src: "song1.mp3"
+    };
+
+    const BDAY_SONG_CONFIG = {
+      title: "ทุกปี - LingRom",
+      artist: "Birthday Special Track",
+      src: "song2.mp3"
+    };
+
+    const BIRTHDAY_SURPRISE = {
+      heading: "Happy Birthday! 🎉",
+      giftNote: "ของขวัญชิ้นพิเศษรอเธออยู่นะ 🎁",
+      cornerImage: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+      calendarDecoImages: [
+        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80"
+      ],
+      paragraphs: [
+        "สุขสันต์วันเกิดนะคนเก่งของเค้า ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมากๆ มีแต่รอยยิ้มและเรื่องราวดีๆ เข้ามาทุกวัน",
+        "ขอบคุณที่อยู่ข้างกันเสมอมา ไม่ว่าวันไหนที่มีเธออยู่ด้วยก็เป็นวันที่พิเศษที่สุดเลย รักเธอมากๆ นะครับ ❤️"
+      ]
+    };
+
+    const MEMORIES = [
+      {
+        no: "EXHIBIT 01",
+        date: "04 NOV",
+        title: "วันแรกที่เราได้เจอกัน",
+        image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+        secretNote: "จำได้ไหมวันนั้นเค้าตื่นเต้นมากเลยนะ",
+        fullDesc: "ทุกอย่างเริ่มต้นจากวันนั้น ขอบคุณที่ทำให้โลกของเค้าสดใสขึ้นตั้งแต่วันแรกที่เจอกัน"
+      },
+      {
+        no: "EXHIBIT 02",
+        date: "14 FEB",
+        title: "ดอกไม้ช่อแรกของเรา",
+        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
+        secretNote: "เธอยิ้มน่ารักมากเลยตอนรับดอกไม้",
+        fullDesc: "ความทรงจำดีๆ ที่ยังชัดเจนเหมือนเพิ่งเกิดขึ้นเมื่อวานเลย"
+      },
+      {
+        no: "EXHIBIT 03",
+        date: "20 MAY",
+        title: "คืนที่คุยกันจนลืมเวลา",
+        image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+        secretNote: "ไม่อยากวางสายเลยสักคืน",
+        fullDesc: "ทุกบทสนทนากับเธอคือช่วงเวลาที่เค้าชอบที่สุดในแต่ละวัน"
+      },
+      {
+        no: "EXHIBIT 04",
+        date: "18 AUG",
+        title: "มื้อโปรดกับคนโปรด",
+        image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+        secretNote: "ร้านนี้อร่อยเพราะกินกับเธอนะ",
+        fullDesc: "ต่อให้เป็นร้านธรรมดา แค่มีเธอนั่งตรงข้ามก็กลายเป็นมื้อพิเศษได้ทุกครั้ง"
+      }
+    ];
+
+    const GACHA_PRIZES = [
+      { icon: "🎟️", title: "คูปองตามใจ 1 วันเต็ม", desc: "วันนี้เธอสั่งอะไร เค้าทำตามให้หมดเลย ไม่มีบ่นสักคำ!" },
+      { icon: "🍽️", title: "คูปองเลี้ยงข้าวร้านโปรด", desc: "เลือกร้านที่อยากกินได้เลย มื้อนี้เค้าเลี้ยงเอง ♥" },
+      { icon: "💆‍♂️", title: "คูปองนวดไหล่ให้หายเหนื่อย", desc: "บริการนวดผ่อนคลาย 30 นาทีเต็ม พร้อมกอดแน่นๆ" },
+      { icon: "🎬", title: "คูปองดูหนังด้วยกัน 1 เรื่อง", desc: "เธอเป็นคนเลือกเรื่องและเลือกขนมได้เลยนะ" }
+    ];
+
+    /* =====================================================================
+       1. เสียงฉีกกระดาษอย่างเดียว (ตามที่ต้องการ)
+       ===================================================================== */
+    let sfxEnabled = true;
+    let sfxCtx = null;
+
+    function getSfxCtx() {
+      if (!sfxCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) sfxCtx = new AudioCtx();
+      }
+      if (sfxCtx && sfxCtx.state === "suspended") {
+        sfxCtx.resume().catch(() => {});
+      }
+      return sfxCtx;
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const icon = document.getElementById("sfx-icon");
+      if (icon) icon.textContent = sfxEnabled ? "🔊" : "🔇";
+    }
+
+    function playClickSfx() {}
+    function playEnvelopeSfx() {}
+    function playGachaTickSfx() {}
+    function playGachaWinSfx() {}
+
+    function playTearSfx() {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getSfxCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const layers = [
+          { offset: 0.0, duration: 0.14, freq: 2400, q: 1.4, peak: 0.24 },
+          { offset: 0.07, duration: 0.22, freq: 3300, q: 1.1, peak: 0.28 },
+          { offset: 0.21, duration: 0.09, freq: 1900, q: 2.2, peak: 0.20 }
+        ];
+
+        layers.forEach((layer) => {
+          const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * layer.duration));
+          const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastVal = 0;
+
+          for (let i = 0; i < sampleCount; i++) {
+            const t = i / sampleCount;
+            const fiberMod = 0.55 + 0.45 * Math.sin(i * 0.42);
+            const raw = (Math.random() * 2 - 1) * fiberMod;
+            lastVal = 0.35 * lastVal + 0.65 * raw;
+            const env = Math.sin(Math.min(1, t * 1.15) * Math.PI) * (1 - t * 0.55);
+            data[i] = lastVal * env;
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = "bandpass";
+          bandpass.frequency.setValueAtTime(layer.freq, now + layer.offset);
+          bandpass.frequency.exponentialRampToValueAtTime(layer.freq * 0.68, now + layer.offset + layer.duration);
+          bandpass.Q.setValueAtTime(layer.q, now + layer.offset);
+
+          const highpass = ctx.createBiquadFilter();
+          highpass.type = "highpass";
+          highpass.frequency.setValueAtTime(850, now + layer.offset);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now + layer.offset);
+          gain.gain.linearRampToValueAtTime(layer.peak, now + layer.offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + layer.offset + layer.duration);
+
+          src.connect(bandpass);
+          bandpass.connect(highpass);
+          highpass.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now + layer.offset);
+        });
+      } catch {}
+    }
+
+    /* =====================================================================
+       1.5 เอฟเฟกต์ฉีกตั๋วตอนกดปุ่มสแกน
+       ===================================================================== */
+    let ticketTorn = false;
+    let isTearingTicket = false;
+
+    function initTicketTearGesture() {}
+
+    function triggerTicketTearScan() {
+      if (isTearingTicket) return;
+
+      const card = document.getElementById("ticket-card");
+      const stub = document.getElementById("ticket-tear-stub");
+      const progressBar = document.getElementById("tear-progress-bar");
+      const hintText = document.getElementById("tear-hint-text");
+      const btn = document.getElementById("scan-ticket-btn");
+
+      if (ticketTorn) {
+        openPinModal();
+        return;
+      }
+
+      isTearingTicket = true;
+      if (btn) btn.disabled = true;
+      if (hintText) hintText.textContent = "กำลังสแกนและฉีกหางตั๋ว...";
+
+      card?.classList.remove("ticket-scanning");
+      void card?.offsetWidth;
+      card?.classList.add("ticket-scanning");
+      if (progressBar) progressBar.style.width = "65%";
+
+      setTimeout(() => {
+        playTearSfx();
+        ticketTorn = true;
+        card?.classList.add("ticket-torn-shake");
+        stub?.classList.add("is-torn");
+        if (progressBar) progressBar.style.width = "100%";
+        if (hintText) hintText.textContent = "ฉีกตั๋วเรียบร้อยแล้ว! กรุณาใส่รหัสผ่าน 4 หลัก";
+      }, 240);
+
+      setTimeout(() => {
+        card?.classList.remove("ticket-scanning", "ticket-torn-shake");
+        isTearingTicket = false;
+        if (btn) btn.disabled = false;
+        openPinModal();
+      }, 760);
+    }
+
+    /* =====================================================================
+       2. PIN 4 หลัก & ประตูเปิด
+       ===================================================================== */
+    let currentPin = "";
+
+    function openPinModal() {
+      currentPin = "";
+      updatePinDots();
+      const hint = document.getElementById("pin-hint");
+      if (hint) {
+        hint.textContent = "คำใบ้: วันครบรอบของเรา (1104)";
+        hint.classList.remove("text-rose-300");
+      }
+      document.getElementById("pin-modal").classList.remove("hidden");
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    function pressPin(digit) {
+      if (currentPin.length >= 4) return;
+      currentPin += digit;
+      updatePinDots();
+      if (currentPin.length === 4) setTimeout(verifyPin, 220);
+    }
+
+    function backspacePin() {
+      currentPin = currentPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function clearPin() {
+      currentPin = "";
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll(".pin-dot").forEach((dot, idx) => {
+        dot.classList.toggle("bg-champagne-400", idx < currentPin.length);
+        dot.classList.toggle("scale-125", idx < currentPin.length);
+      });
+    }
+
+    function verifyPin() {
+      if (currentPin === CORRECT_PIN) {
+        closePinModal();
+        startDoorReveal();
+      } else {
+        const pinBox = document.getElementById("pin-box");
+        const hint = document.getElementById("pin-hint");
+        pinBox.classList.add("animate-shake");
+        hint.textContent = "รหัสยังไม่ถูกน้า ลองกด 1104 ดูสิ 😉";
+        hint.classList.add("text-rose-300");
+        setTimeout(() => {
+          pinBox.classList.remove("animate-shake");
+          currentPin = "";
+          updatePinDots();
+        }, 450);
+      }
+    }
+
+    function startDoorReveal() {
+      document.getElementById("screen-ticket").classList.add("hidden");
+      const doorScreen = document.getElementById("screen-door");
+      const doorWrapper = document.getElementById("door-wrapper");
+      doorScreen.classList.remove("hidden");
+      spawnPetalShower(26);
+
+      setTimeout(() => doorWrapper.classList.add("doors-open"), 350);
+      setTimeout(() => {
+        doorScreen.classList.add("hidden");
+        doorWrapper.classList.remove("doors-open");
+        document.getElementById("top-nav").classList.remove("hidden");
+        document.getElementById("museum-content").classList.remove("hidden");
+        switchSong(ANNIV_SONG_CONFIG, false);
+        updateRelationshipCounter();
+        updateNextAnniversaryCountdown();
+        resizeCanvas();
+      }, 2100);
+    }
+
+    function resetToTicket() {
+      ticketTorn = false;
+      isTearingTicket = false;
+      const card = document.getElementById("ticket-card");
+      const stub = document.getElementById("ticket-tear-stub");
+      const bar = document.getElementById("tear-progress-bar");
+      const hintText = document.getElementById("tear-hint-text");
+      const btn = document.getElementById("scan-ticket-btn");
+      card?.classList.remove("ticket-scanning", "ticket-torn-shake");
+      if (stub) {
+        stub.classList.remove("is-torn");
+        stub.style.transform = "";
+      }
+      if (bar) bar.style.width = "0%";
+      if (hintText) hintText.innerHTML = 'คำใบ้รหัสผ่าน 4 หลัก: <span class="underline text-champagne-300 font-medium">1104</span>';
+      if (btn) btn.disabled = false;
+      document.getElementById("museum-content").classList.add("hidden");
+      document.getElementById("screen-birthday-page").classList.add("hidden");
+      document.getElementById("top-nav").classList.add("hidden");
+      document.getElementById("screen-ticket").classList.remove("hidden");
+    }
+
+    /* =====================================================================
+       2.1 ตัวนับเวลา + นับถอยหลังวันครบรอบครั้งถัดไป
+       ===================================================================== */
+    function updateRelationshipCounter() {
+      const startDate = new Date(RELATIONSHIP_START_ISO);
+      const diffMs = Math.max(0, Date.now() - startDate.getTime());
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const daysEl = document.getElementById("counter-days");
+      const hoursEl = document.getElementById("counter-hours");
+      const minutesEl = document.getElementById("counter-minutes");
+      const secondsEl = document.getElementById("counter-seconds");
+      const labelEl = document.getElementById("relationship-start-label");
+
+      if (daysEl) daysEl.textContent = days.toLocaleString("en-US");
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+      if (labelEl && !Number.isNaN(startDate.getTime())) {
+        labelEl.textContent = `นับตั้งแต่ ${startDate.toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" })} จนถึงวินาทีนี้`;
+      }
+    }
+
+    function updateNextAnniversaryCountdown() {
+      const startDate = new Date(RELATIONSHIP_START_ISO);
+      const daysEl = document.getElementById("next-anniv-days");
+      const hmsEl = document.getElementById("next-anniv-hms");
+      const labelEl = document.getElementById("next-anniv-date-label");
+      if (Number.isNaN(startDate.getTime())) return;
+
+      const now = new Date();
+      let nextAnniv = new Date(now.getFullYear(), startDate.getMonth(), startDate.getDate(), 0, 0, 0);
+      if (nextAnniv.getTime() <= now.getTime()) {
+        nextAnniv = new Date(now.getFullYear() + 1, startDate.getMonth(), startDate.getDate(), 0, 0, 0);
+      }
+
+      const diffSec = Math.max(0, Math.floor((nextAnniv.getTime() - now.getTime()) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hours = Math.floor((diffSec % 86400) / 3600);
+      const minutes = Math.floor((diffSec % 3600) / 60);
+      const seconds = diffSec % 60;
+
+      if (daysEl) daysEl.textContent = days.toLocaleString("en-US");
+      if (hmsEl) hmsEl.textContent = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      if (labelEl) labelEl.textContent = `ครบรอบรอบหน้า: ${nextAnniv.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" })}`;
+    }
+
+    /* =====================================================================
+       2.1.5 วันเกิด & ปฏิทิน & เป่าเทียน
+       ===================================================================== */
+    let hasUnlockedBirthday = false;
+
+    function renderBirthdaySurpriseContent() {
+      const annivCornerImg = document.getElementById("anniv-letter-corner-img");
+      if (annivCornerImg && ANNIVERSARY_LETTER_IMAGE) {
+        annivCornerImg.src = ANNIVERSARY_LETTER_IMAGE;
+      }
+
+      document.getElementById("birthday-page-heading").textContent = BIRTHDAY_SURPRISE.heading;
+      document.getElementById("birthday-page-gift").textContent = BIRTHDAY_SURPRISE.giftNote;
+      if (BIRTHDAY_SURPRISE.cornerImage) document.getElementById("birthday-letter-corner-img").src = BIRTHDAY_SURPRISE.cornerImage;
+      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[0]) document.getElementById("bday-cal-deco-1").src = BIRTHDAY_SURPRISE.calendarDecoImages[0];
+      if (BIRTHDAY_SURPRISE.calendarDecoImages?.[1]) document.getElementById("bday-cal-deco-2").src = BIRTHDAY_SURPRISE.calendarDecoImages[1];
+      document.getElementById("bday-song-title").textContent = BDAY_SONG_CONFIG.title || "เพลงพิเศษสำหรับวันเกิดเธอ";
+      document.getElementById("bday-song-artist").textContent = BDAY_SONG_CONFIG.artist || "Birthday Special Track";
+
+      const bdayDate = new Date(BIRTHDAY_UNLOCK_ISO);
+      if (!Number.isNaN(bdayDate.getTime())) {
+        document.getElementById("wish-paper-date").textContent = bdayDate.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      document.getElementById("birthday-page-body").innerHTML = BIRTHDAY_SURPRISE.paragraphs.map((t) => `<p>${t}</p>`).join("");
+      renderCalendar(RELATIONSHIP_START_ISO, "anniv-cal-month-label", "anniv-cal-grid", "anniv-cal-caption", "วันครบรอบของเราที่วงไว้ในความทรงจำ");
+      renderCalendar(BIRTHDAY_UNLOCK_ISO, "bday-cal-month-label", "bday-cal-grid", "bday-cal-caption", "วันเกิดของคนพิเศษที่สุดในปีนี้");
+    }
+
+    function renderCalendar(isoDateStr, labelId, gridId, captionId, captionPrefix) {
+      const dateObj = new Date(isoDateStr);
+      const gridEl = document.getElementById(gridId);
+      if (!gridEl || Number.isNaN(dateObj.getTime())) return;
+
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      const highlightDay = dateObj.getDate();
+
+      document.getElementById(labelId).textContent = dateObj.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      document.getElementById(captionId).textContent = `${captionPrefix}: ${dateObj.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" })} ♥`;
+
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let cellsHtml = "";
+      for (let i = 0; i < firstDayOfWeek; i++) cellsHtml += `<div class="h-8 sm:h-9"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        cellsHtml += d === highlightDay
+          ? `<div class="h-8 sm:h-9 flex items-center justify-center"><span class="calendar-circle-highlight w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">${d}</span></div>`
+          : `<div class="h-8 sm:h-9 flex items-center justify-center text-cream-200/70">${d}</div>`;
+      }
+      gridEl.innerHTML = cellsHtml;
+    }
+
+    function downloadWishAsImage() {
+      const input = document.getElementById("birthday-wish-input");
+      const wishText = (input && input.value.trim()) ? input.value.trim() : "ขอให้ปีนี้มีแต่ความสุขและรอยยิ้มในทุกๆ วัน";
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.fillStyle = "#FCF9F4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#C9A45C";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.fillStyle = "#58101C";
+      ctx.font = "bold 36px Georgia, serif";
+      ctx.fillText("MY BIRTHDAY WISH", 60, 95);
+
+      ctx.fillStyle = "#24050A";
+      ctx.font = "28px Prompt, sans-serif";
+      const words = wishText.split(" ");
+      let line = "";
+      let y = 180;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + (line ? " " : "") + words[i];
+        if (ctx.measureText(testLine).width > 760 && line) {
+          ctx.fillText(line, 65, y);
+          line = words[i];
+          y += 44;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, 65, y);
+
+      const link = document.createElement("a");
+      link.download = "my-birthday-wish.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("บันทึกคำอธิษฐานเป็นรูปภาพเรียบร้อยแล้ว! ✨");
+    }
+
+    let bdayEnvelopeTapStage = 0;
+    let isCandleBlownOut = false;
+    let micStream = null, micAudioCtx = null, micAnimFrame = null;
+
+    function handleBirthdayEnvelopeTap() {
+      const peekPaper = document.getElementById("bday-peek-paper");
+      const hintEl = document.getElementById("bday-envelope-hint");
+      if (bdayEnvelopeTapStage === 0) {
+        bdayEnvelopeTapStage = 1;
+        peekPaper?.classList.add("bday-letter-peek");
+        if (hintEl) hintEl.textContent = "กระดาษโผล่ออกมาแล้ว! แตะอีกครั้งเพื่อเข้าสู่หน้าปฏิทิน";
+      } else {
+        bdayEnvelopeTapStage = 2;
+        document.getElementById("bday-step-envelope").classList.add("hidden");
+        document.getElementById("bday-step-journey").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function blowOutBirthdayCandle() {
+      if (isCandleBlownOut) return;
+      isCandleBlownOut = true;
+      stopMicBlowDetection();
+      document.getElementById("cake-flame")?.classList.add("hidden");
+      document.getElementById("cake-smoke")?.classList.remove("hidden");
+      const buttons = document.getElementById("cake-action-buttons");
+      if (buttons) buttons.innerHTML = `<span class="inline-block px-5 py-2.5 rounded-full bg-champagne-400/20 border border-champagne-400/50 text-champagne-300 text-xs">เป่าเทียนเรียบร้อยแล้ว ✨</span>`;
+      spawnPetalShower(28);
+      setTimeout(() => document.getElementById("bday-candle-done-modal").classList.remove("hidden"), 650);
+    }
+
+    function closeCandleDoneModal() {
+      document.getElementById("bday-candle-done-modal").classList.add("hidden");
+    }
+
+    async function startMicBlowDetection() {
+      if (isCandleBlownOut) return;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        micAudioCtx = new AudioCtx();
+        const source = micAudioCtx.createMediaStreamSource(micStream);
+        const analyser = micAudioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        document.getElementById("mic-status-text")?.classList.remove("hidden");
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        let loudFrames = 0;
+        const detectBlow = () => {
+          if (isCandleBlownOut) return;
+          analyser.getByteFrequencyData(dataArray);
+          const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+          if (avg > 48) {
+            loudFrames++;
+            if (loudFrames >= 5) return blowOutBirthdayCandle();
+          } else {
+            loudFrames = Math.max(0, loudFrames - 1);
+          }
+          micAnimFrame = requestAnimationFrame(detectBlow);
+        };
+        detectBlow();
+      } catch {
+        showToast("ไม่สามารถเปิดไมค์ได้ กดปุ่ม 'เป่าเทียนวันเกิด 🌬️' ได้เลยครับ");
+      }
+    }
+
+    function stopMicBlowDetection() {
+      if (micAnimFrame) cancelAnimationFrame(micAnimFrame);
+      micStream?.getTracks().forEach((t) => t.stop());
+      micStream = null;
+      micAudioCtx?.close().catch(() => {});
+      micAudioCtx = null;
+      document.getElementById("mic-status-text")?.classList.add("hidden");
+    }
+
+    function updateBirthdayCountdown() {
+      const unlockDate = new Date(BIRTHDAY_UNLOCK_ISO);
+      const pageLocked = document.getElementById("birthday-page-locked");
+      const pageUnlocked = document.getElementById("birthday-page-unlocked");
+      const pageLabelEl = document.getElementById("birthday-page-unlock-label");
+      if (!pageLocked || !pageUnlocked || Number.isNaN(unlockDate.getTime())) return;
+
+      const remainingMs = unlockDate.getTime() - Date.now();
+      if (remainingMs > 0) {
+        pageLocked.classList.remove("hidden");
+        pageUnlocked.classList.add("hidden");
+        hasUnlockedBirthday = false;
+        if (pageLabelEl) pageLabelEl.textContent = `เซอร์ไพรส์วันครบรอบยังไม่หมด! รอปลดล็อกวันเกิดวันที่ ${unlockDate.toLocaleString("th-TH")} น.`;
+        const totalSeconds = Math.floor(remainingMs / 1000);
+        document.getElementById("bday-page-days").textContent = Math.floor(totalSeconds / 86400).toLocaleString("en-US");
+        document.getElementById("bday-page-hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("bday-page-minutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        document.getElementById("bday-page-seconds").textContent = String(totalSeconds % 60).padStart(2, "0");
+      } else {
+        pageLocked.classList.add("hidden");
+        pageUnlocked.classList.remove("hidden");
+        if (!hasUnlockedBirthday) {
+          hasUnlockedBirthday = true;
+          spawnPetalShower(26);
+        }
+      }
+    }
+
+    function goToBirthdaySurprisePage() {
+      document.getElementById("screen-closing").classList.add("hidden");
+      document.getElementById("museum-content").classList.add("hidden");
+      document.getElementById("screen-ticket").classList.add("hidden");
+      document.getElementById("top-nav").classList.remove("hidden");
+      document.getElementById("screen-birthday-page").classList.remove("hidden");
+      switchSong(BDAY_SONG_CONFIG, isPlayingMusic);
+      updateBirthdayCountdown();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToMuseumFromBirthday() {
+      document.getElementById("screen-birthday-page").classList.add("hidden");
+      document.getElementById("top-nav").classList.remove("hidden");
+      document.getElementById("museum-content").classList.remove("hidden");
+      switchSong(ANNIV_SONG_CONFIG, isPlayingMusic);
+      resizeCanvas();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast-msg");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    function spawnPetalShower(count = 20) {
+      const icons = ["🌹", "🌸", "✨", "♥"];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement("div");
+        petal.className = "falling-petal";
+        petal.textContent = icons[i % icons.length];
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.fontSize = `${14 + Math.random() * 14}px`;
+        petal.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 140}px`);
+        petal.style.setProperty("--spin-deg", `${(Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 360)}deg`);
+        const duration = 3.2 + Math.random() * 2.8;
+        const delay = Math.random() * 0.9;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), (duration + delay + 0.3) * 1000);
+      }
+    }
+
+    /* =====================================================================
+       3. เครื่องเล่นเพลง MP3 (รองรับ 2 เพลงแยกหน้า)
+       ===================================================================== */
+    let audioEl = null, isPlayingMusic = false, isSeekingAudio = false;
+    let currentSongConfig = ANNIV_SONG_CONFIG;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const total = Math.floor(sec);
+      return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+    }
+
+    function initAudioPlayer() {
+      audioEl = document.getElementById("bg-audio-player");
+      if (!audioEl) return;
+      audioEl.loop = true;
+      audioEl.addEventListener("loadedmetadata", () => {
+        document.getElementById("mp3-duration").textContent = formatTime(audioEl.duration);
+      });
+      audioEl.addEventListener("timeupdate", () => {
+        if (isSeekingAudio) return;
+        document.getElementById("mp3-current-time").textContent = formatTime(audioEl.currentTime);
+        if (audioEl.duration > 0) document.getElementById("mp3-seek-bar").value = (audioEl.currentTime / audioEl.duration) * 100;
+      });
+      audioEl.addEventListener("error", () => {
+        isPlayingMusic = false;
+        updateMusicUI(false);
+      });
+      switchSong(ANNIV_SONG_CONFIG, false);
+    }
+
+    function switchSong(songConfig, autoPlay = false) {
+      if (!audioEl) audioEl = document.getElementById("bg-audio-player");
+      if (!audioEl || !songConfig) return;
+      const isSameSrc = currentSongConfig?.src === songConfig.src && audioEl.getAttribute("src") === songConfig.src;
+      currentSongConfig = songConfig;
+
+      const titleEl = document.getElementById("mp3-track-title");
+      const artistEl = document.getElementById("mp3-track-artist");
+      if (titleEl) titleEl.textContent = songConfig.title || "เพลงโปรดของเรา";
+      if (artistEl) artistEl.textContent = songConfig.artist || "Our Soundtrack";
+
+      if (!isSameSrc) {
+        audioEl.pause();
+        audioEl.src = songConfig.src;
+        audioEl.load();
+        document.getElementById("mp3-current-time").textContent = "00:00";
+        document.getElementById("mp3-seek-bar").value = 0;
+      }
+
+      if (autoPlay) {
+        audioEl.play().then(() => {
+          isPlayingMusic = true;
+          updateMusicUI(true);
+        }).catch(() => {
+          isPlayingMusic = false;
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    function seekAudio(percentValue) {
+      if (!audioEl || !audioEl.duration) return;
+      isSeekingAudio = true;
+      audioEl.currentTime = (Number(percentValue) / 100) * audioEl.duration;
+      setTimeout(() => (isSeekingAudio = false), 60);
+    }
+
+    function updateMusicUI(playing) {
+      document.getElementById("vinyl-disc")?.classList.toggle("vinyl-spinning", playing);
+      document.getElementById("bday-vinyl-disc")?.classList.toggle("vinyl-spinning", playing);
+      document.getElementById("vinyl-btn-icon").textContent = playing ? "❚❚" : "▶";
+      document.getElementById("vinyl-btn-text").textContent = playing ? "หยุดเพลงชั่วคราว" : "เปิดเพลงคลอเบาๆ";
+      document.getElementById("bday-music-icon").textContent = playing ? "❚❚" : "▶";
+      document.getElementById("bday-music-text").textContent = playing ? "หยุดเพลงชั่วคราว" : "เปิดเพลงคลอไปด้วยกัน";
+      document.getElementById("music-icon").textContent = playing ? "🎶" : "🎵";
+      document.getElementById("music-label").textContent = playing ? "กำลังเล่นเพลง" : "เล่นเพลงคลอ";
+    }
+
+    async function toggleMusic() {
+      if (!audioEl) initAudioPlayer();
+      if (!audioEl) return;
+      if (!isPlayingMusic) {
+        try {
+          await audioEl.play();
+          isPlayingMusic = true;
+          updateMusicUI(true);
+        } catch {
+          showToast(`ไม่พบไฟล์เพลง ${currentSongConfig.src} หรือยังไม่ได้เปิดเสียงบนอุปกรณ์`);
+          isPlayingMusic = false;
+          updateMusicUI(false);
+        }
+      } else {
+        audioEl.pause();
+        isPlayingMusic = false;
+        updateMusicUI(false);
+      }
+    }
+
+    /* =====================================================================
+       4. แกลเลอรีความทรงจำ
+       ===================================================================== */
+    let longPressTimer = null;
+
+    function renderGallery() {
+      const container = document.getElementById("gallery-container");
+      if (!container) return;
+      container.innerHTML = MEMORIES.map((item, index) => `
+        <article
+          onclick="openGalleryModal(${index})"
+          onpointerdown="startPeekNote(this)"
+          onpointerup="cancelPeekNote(this)"
+          onpointerleave="cancelPeekNote(this)"
+          onpointercancel="cancelPeekNote(this)"
+          class="anniv-tilt-card bg-white text-neutral-800 rounded-[26px] p-4 sm:p-5 shadow-2xl border border-champagne-300/40 cursor-pointer flex flex-col select-none">
+          <div class="anniv-photo-tilt aspect-[4/3] w-full rounded-[18px] bg-neutral-100 overflow-hidden mb-4 relative">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
+            <div class="secret-note-overlay pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-xl bg-wine-950/88 text-cream-50 px-3 py-2 text-[11px] leading-snug backdrop-blur-sm border border-champagne-400/40 shadow-lg">
+              ${item.secretNote}
+            </div>
+          </div>
+          <div class="px-1 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs font-semibold tracking-wider text-[#B69049] uppercase mb-2">
+              <span>♥ MEMORY</span>
+              <span>${item.date}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-medium text-neutral-800 leading-snug">${item.title}</h3>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function startPeekNote(cardEl) {
+      clearTimeout(longPressTimer);
+      longPressTimer = setTimeout(() => {
+        cardEl.classList.add("is-peeking");
+        cardEl.dataset.peeked = "1";
+      }, 280);
+    }
+
+    function cancelPeekNote(cardEl) {
+      clearTimeout(longPressTimer);
+      if (cardEl.dataset.peeked === "1") {
+        setTimeout(() => {
+          cardEl.classList.remove("is-peeking");
+          cardEl.dataset.peeked = "0";
+        }, 900);
+      } else {
+        cardEl.classList.remove("is-peeking");
+      }
+    }
+
+    function openGalleryModal(index) {
+      const item = MEMORIES[index];
+      if (!item) return;
+      document.getElementById("modal-img").src = item.image;
+      document.getElementById("modal-no").textContent = item.no;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.fullDesc;
+      document.getElementById("gallery-modal").classList.remove("hidden");
+    }
+
+    function closeGalleryModal() {
+      document.getElementById("gallery-modal").classList.add("hidden");
+    }
+
+    /* =====================================================================
+       5. กระดานวาดรูป
+       ===================================================================== */
+    let canvas = null, ctx = null, isDrawing = false, isEraserMode = false, isStampMode = false;
+    let selectedStamp = "❤️", brushColor = "#3D0A12", brushSize = 3, undoStack = [];
+
+    function saveCanvasSnapshot() {
+      if (!canvas) return;
+      if (undoStack.length >= 20) undoStack.shift();
+      undoStack.push(canvas.toDataURL("image/png"));
+    }
+
+    function undoCanvas() {
+      if (!canvas || !ctx || undoStack.length === 0) return showToast("ไม่มีขั้นตอนให้ย้อนกลับแล้ว");
+      const img = new Image();
+      img.onload = () => {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        showToast("ย้อนกลับ 1 ขั้นตอนแล้ว");
+      };
+      img.src = undoStack.pop();
+    }
+
+    function updateToolBadge() {
+      const badge = document.getElementById("tool-mode-badge");
+      const eraserBtn = document.getElementById("eraser-btn");
+      const brushModeBtn = document.getElementById("brush-mode-btn");
+      if (badge) badge.textContent = isStampMode ? `🏷️ สแตมป์ ${selectedStamp}` : (isEraserMode ? "🧽 ยางลบ" : "✏️ พู่กัน");
+      brushModeBtn?.classList.toggle("hidden", !isStampMode);
+      if (eraserBtn) {
+        const active = isEraserMode && !isStampMode;
+        eraserBtn.classList.toggle("bg-champagne-400", active);
+        eraserBtn.classList.toggle("text-wine-950", active);
+      }
+    }
+
+    function clearStampHighlight() {
+      document.querySelectorAll(".stamp-btn").forEach((b) => b.classList.remove("ring-2", "ring-champagne-400", "bg-wine-700", "scale-105"));
+    }
+
+    function selectStamp(emoji, btnEl) {
+      selectedStamp = emoji;
+      isStampMode = true;
+      isEraserMode = false;
+      document.querySelectorAll(".color-btn").forEach((b) => b.classList.remove("ring-2", "ring-offset-2", "ring-offset-wine-900", "ring-champagne-400"));
+      clearStampHighlight();
+      btnEl?.classList.add("ring-2", "ring-champagne-400", "bg-wine-700", "scale-105");
+      updateToolBadge();
+      showToast(`เลือกสแตมป์ ${emoji} แล้ว แตะบนกระดาษเพื่อแปะได้เลย!`);
+    }
+
+    function disableStampMode() {
+      isStampMode = false;
+      clearStampHighlight();
+      updateToolBadge();
+    }
+
+    function stampAtPosition(pos) {
+      if (!ctx) return;
+      const size = Math.max(24, Math.min(64, brushSize * 3.2 + 16));
+      ctx.save();
+      ctx.font = `${size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.translate(pos.x, pos.y);
+      ctx.rotate(((Math.random() - 0.5) * 28 * Math.PI) / 180);
+      ctx.fillText(selectedStamp, 0, 0);
+      ctx.restore();
+    }
+
+    function toggleEraser() {
+      isStampMode = false;
+      clearStampHighlight();
+      isEraserMode = !isEraserMode;
+      updateToolBadge();
+    }
+
+    function resizeCanvas() {
+      canvas = document.getElementById("love-canvas");
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const temp = document.createElement("canvas");
+      temp.width = canvas.width;
+      temp.height = canvas.height;
+      if (canvas.width > 0 && canvas.height > 0) temp.getContext("2d")?.drawImage(canvas, 0, 0);
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#FCF9F4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (temp.width > 0 && temp.height > 0) ctx.drawImage(temp, 0, 0, temp.width, temp.height, 0, 0, canvas.width, canvas.height);
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      bindCanvasEvents();
+      updateToolBadge();
+    }
+
+    let canvasEventsBound = false;
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches?.[0] ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches?.[0] ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      if (!ctx) return;
+      e.preventDefault();
+      saveCanvasSnapshot();
+      const pos = getPointerPos(e);
+      if (isStampMode) return stampAtPosition(pos);
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.strokeStyle = isEraserMode ? "#FCF9F4" : brushColor;
+      ctx.lineWidth = isEraserMode ? Math.max(brushSize * 1.8, 14) : brushSize;
+      ctx.lineTo(pos.x + 0.01, pos.y + 0.01);
+      ctx.stroke();
+    }
+
+    function moveDraw(e) {
+      if (isStampMode || !isDrawing || !ctx) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.strokeStyle = isEraserMode ? "#FCF9F4" : brushColor;
+      ctx.lineWidth = isEraserMode ? Math.max(brushSize * 1.8, 14) : brushSize;
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      if (!isDrawing || !ctx) return;
+      isDrawing = false;
+      ctx.closePath();
+    }
+
+    function bindCanvasEvents() {
+      if (!canvas || canvasEventsBound) return;
+      canvasEventsBound = true;
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+    }
+
+    function setBrushColor(color, btnEl) {
+      brushColor = color;
+      isEraserMode = false;
+      isStampMode = false;
+      clearStampHighlight();
+      document.querySelectorAll(".color-btn").forEach((b) => b.classList.remove("ring-2", "ring-offset-2", "ring-offset-wine-900", "ring-champagne-400"));
+      btnEl?.classList.add("ring-2", "ring-offset-2", "ring-offset-wine-900", "ring-champagne-400");
+      updateToolBadge();
+    }
+
+    function setBrushSize(size, btnEl) {
+      brushSize = size;
+      document.querySelectorAll(".size-btn").forEach((b) => {
+        b.classList.remove("bg-champagne-400", "text-wine-950");
+        b.classList.add("text-cream-200");
+      });
+      btnEl?.classList.remove("text-cream-200");
+      btnEl?.classList.add("bg-champagne-400", "text-wine-950");
+    }
+
+    function clearCanvas() {
+      if (!canvas || !ctx) return;
+      saveCanvasSnapshot();
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#FCF9F4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      showToast("ล้างกระดานวาดรูปแล้ว");
+    }
+
+    function downloadDrawing() {
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = "our-anniversary-drawing.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("บันทึกภาพวาดเรียบร้อยแล้ว!");
+    }
+
+    /* =====================================================================
+       6. ตู้สุ่มของขวัญ
+       ===================================================================== */
+    let isSpinningGacha = false;
+
+    function spinLoveGacha() {
+      if (isSpinningGacha) return;
+      isSpinningGacha = true;
+      const spinBtn = document.getElementById("spin-btn");
+      if (spinBtn) spinBtn.disabled = true;
+
+      const s1 = document.getElementById("slot-1");
+      const s2 = document.getElementById("slot-2");
+      const s3 = document.getElementById("slot-3");
+      const reelEmojis = ["💌", "🌹", "🧸", "🎟️", "🍽️", "💆‍♂️", "🎬", "💐", "✨"];
+      [s1, s2, s3].forEach((el) => el?.classList.add("slot-spinning"));
+
+      const chosen = GACHA_PRIZES[Math.floor(Math.random() * GACHA_PRIZES.length)];
+      let ticks = 0;
+
+      const interval = setInterval(() => {
+        ticks++;
+        if (s1) s1.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
+        if (s2) s2.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
+        if (s3) s3.textContent = reelEmojis[Math.floor(Math.random() * reelEmojis.length)];
+
+        if (ticks >= 14) {
+          clearInterval(interval);
+          [s1, s2, s3].forEach((el) => el?.classList.remove("slot-spinning"));
+          if (s1) s1.textContent = chosen.icon;
+          if (s2) s2.textContent = "❤️";
+          if (s3) s3.textContent = chosen.icon;
+          document.getElementById("gacha-prize-icon").textContent = chosen.icon;
+          document.getElementById("gacha-prize-title").textContent = chosen.title;
+          document.getElementById("gacha-prize-desc").textContent = chosen.desc;
+          document.getElementById("gacha-modal").classList.remove("hidden");
+          spawnPetalShower(16);
+          isSpinningGacha = false;
+          if (spinBtn) spinBtn.disabled = false;
+        }
+      }, 95);
+    }
+
+    function closeGachaModal() {
+      document.getElementById("gacha-modal").classList.add("hidden");
+    }
+
+    /* =====================================================================
+       7. จดหมาย & หน้าปิดท้าย
+       ===================================================================== */
+    function openLoveLetter() {
+      document.getElementById("envelope-closed").classList.add("hidden");
+      document.getElementById("letter-opened").classList.remove("hidden");
+      spawnPetalShower(24);
+    }
+
+    function showClosingDoor() {
+      document.getElementById("not-over-modal").classList.remove("hidden");
+      spawnPetalShower(20);
+    }
+
+    function closeNotOverModal() {
+      document.getElementById("not-over-modal").classList.add("hidden");
+    }
+
+    function goToBirthdaySurprisePageFromModal() {
+      closeNotOverModal();
+      goToBirthdaySurprisePage();
+    }
+
+    function reenterMuseum() {
+      document.getElementById("screen-closing").classList.add("hidden");
+      document.getElementById("screen-birthday-page").classList.add("hidden");
+      document.getElementById("top-nav").classList.remove("hidden");
+      document.getElementById("museum-content").classList.remove("hidden");
+      switchSong(ANNIV_SONG_CONFIG, isPlayingMusic);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("load", () => {
+      initTicketTearGesture();
+      initAudioPlayer();
+      renderBirthdaySurpriseContent();
+      updateRelationshipCounter();
+      updateNextAnniversaryCountdown();
+      updateBirthdayCountdown();
+      setInterval(() => {
+        updateRelationshipCounter();
+        updateNextAnniversaryCountdown();
+        updateBirthdayCountdown();
+      }, 1000);
+      renderGallery();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!document.getElementById("museum-content").classList.contains("hidden")) resizeCanvas();
+    });
+  </script>
+</body>
+</html>
