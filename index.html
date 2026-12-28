@@ -1013,7 +1013,7 @@
        ===================================================================== */
     const CORRECT_PIN = "1104";
     const RELATIONSHIP_START_ISO = "2024-11-04T00:00:00+07:00";
-    const BIRTHDAY_UNLOCK_ISO = "2026-12-28T00:00:00+07:00";
+    const BIRTHDAY_UNLOCK_ISO = "2026-12-18T00:00:00+07:00";
     const SURPRISE_CARD_VIDEO = "A3.mp4"; // ใช้แสดงในมุมขวาของซองจดหมายวันครบรอบ
 
     const ANNIV_SONG_CONFIG = {
@@ -1220,6 +1220,7 @@
 
     function triggerTicketTearScan() {
       if (isTearingTicket) return;
+switchSong(ANNIV_SONG_CONFIG, true);
 
       const card = document.getElementById("ticket-card");
       const stub = document.getElementById("ticket-tear-stub");
